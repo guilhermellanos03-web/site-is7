@@ -24,11 +24,12 @@
 (function () {
   "use strict";
 
-  var GA_ID = "G-HMCYNX4DFH";  // GA4 — IS7 Marketing Digital
-  var PIXEL_ID = "";           // opcional: ID do Meta Pixel (so numeros)
+  var GA_ID = "G-HMCYNX4DFH";      // GA4 — IS7 Marketing Digital
+  var PIXEL_ID = "";               // opcional: ID do Meta Pixel (so numeros)
+  var CLARITY_ID = "y7ldnqbn3d";   // Microsoft Clarity — mapas de calor e gravacao de sessao
 
   var CHAVE = "is7-consent";   // "aceito" | "recusado"
-  if (!GA_ID && !PIXEL_ID) return;
+  if (!GA_ID && !PIXEL_ID && !CLARITY_ID) return;
 
   function ler() { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
   function gravar(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
@@ -106,6 +107,27 @@
     });
   }, true);
 
+  /* ---------- Microsoft Clarity: so apos aceite ----------
+     Clarity grava a sessao inteira (cliques, rolagem, movimento do mouse):
+     e o rastreamento mais invasivo do site, entao segue a regra do Pixel e
+     nao a do GA4 — nada carrega antes de a pessoa aceitar. Quem ja tinha
+     aceitado numa visita anterior recebe o script no evento load, pra nao
+     concorrer com o primeiro paint. */
+  var clarityCarregado = false;
+  function carregarClarity() {
+    if (!CLARITY_ID || clarityCarregado) return;
+    clarityCarregado = true;
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  }
+  if (jaAceitou) {
+    if (document.readyState === "complete") carregarClarity();
+    else window.addEventListener("load", carregarClarity, { once: true });
+  }
+
   /* ---------- Meta Pixel: so apos aceite ---------- */
   var pixelCarregado = false;
   function carregarPixel() {
@@ -131,6 +153,7 @@
     gravar("aceito"); fechar();
     if (GA_ID) liberarGoogle();
     carregarPixel();
+    carregarClarity();
   }
   function recusar() { gravar("recusado"); fechar(); } // segue negado, nada a fazer
 
@@ -171,7 +194,9 @@
     ".is7-cookie-ok:hover{filter:brightness(1.08)}" +
     /* no celular o FAB do WhatsApp fica embaixo a direita: o banner ocupa a
        largura toda e sobe um pouco pra nao cobrir o botao */
-    "@media(max-width:600px){.is7-cookie{left:12px;right:12px;bottom:92px;max-width:none}}";
+    "@media(max-width:600px){.is7-cookie{left:12px;right:12px;bottom:92px;max-width:none}}" +
+    /* quem pediu menos movimento no sistema recebe o banner ja posicionado */
+    "@media(prefers-reduced-motion:reduce){.is7-cookie{animation:none}}";
   document.head.appendChild(css);
 
   /* ---------- inicio ---------- */

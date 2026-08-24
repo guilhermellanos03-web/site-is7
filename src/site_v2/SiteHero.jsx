@@ -121,6 +121,13 @@ const HeroA = () => (
       }
       @keyframes orbit-spin{ from{ transform:rotate(0deg); } to{ transform:rotate(360deg); } }
     `}</style>
+    {/* seta de rolagem: sinaliza que a pagina continua abaixo. decorativa,
+        entao aria-hidden — quem usa leitor de tela ja percebe isso pelo
+        proprio documento. */}
+    <svg className="cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+         strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 5v14M19 12l-7 7-7-7"/>
+    </svg>
   </section>
 );
 

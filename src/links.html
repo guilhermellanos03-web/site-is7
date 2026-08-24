@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>IS7 Marketing Digital | Links</title>
+<meta name="description" content="Todos os links da IS7 Marketing Digital: portfolio de sites, resultados no Google, blog e contato direto no WhatsApp."/>
+
+<!-- noindex,follow: a pagina repete os CTAs da home sem conteudo proprio. Se
+     indexasse, competiria com a home pela busca da marca sem nada a acrescentar.
+     O trafego dela vem do Instagram, nao da busca — nao precisa ranquear.
+     O "follow" fica pros links internos continuarem passando autoridade. -->
+<meta name="robots" content="noindex,follow"/>
+<link rel="canonical" href="https://is7mkt.com.br/links"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://is7mkt.com.br/links"/>
+<meta property="og:title" content="IS7 Marketing Digital | Links"/>
+<meta property="og:description" content="Sites que vendem e presenca no Google. Curitiba, PR."/>
+<meta property="og:image" content="https://is7mkt.com.br/assets/is7-og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="IS7 Marketing Digital - sites que vendem e presenca no Google"/>
+<meta name="theme-color" content="#070A14"/>
+<link rel="icon" href="/assets/is7-simbolo.webp" type="image/webp"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap"/></noscript>
+
+<style>
+/* Fallback com metrica casada, mesma tecnica que zerou o CLS da home: Arial
+   local reescalada pra ocupar o mesmo espaco da fonte final. Sem isso o texto
+   pinta na fonte do sistema e reacomoda tudo quando a web font chega — e aqui
+   a pagina inteira e texto. */
+@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:113.35%;ascent-override:85.79%;descent-override:22.25%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.12%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
+
+:root{
+  --bg:#070A14; --surface:#0E1426; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.15);
+  /* fg-dim medido no render: #6B7699 dava 4,40 sobre o fundo — reprova AA por
+     um fio. #737EA2 sobe pra 4,93 sem mudar a leitura de texto secundario. */
+  --fg:#F4F6FB; --fg-muted:#98A1BC; --fg-dim:#737EA2;
+  --accent:#3B6CFF; --accent-bright:#5B8CFF;
+  --grad:linear-gradient(118deg,#2F4FD8 0%,#3B6CFF 55%,#4A7BFF 100%);
+  --serif:'Montserrat','Montserrat Fallback',system-ui,sans-serif;
+  --sans:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  min-height:100vh;min-height:100dvh;
+}
+/* glow de fundo, na identidade da home. inset/fixo de proposito: nao empurra
+   nada, entao nao entra no calculo de layout shift */
+.glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.g1{width:min(560px,120vw);height:min(560px,120vw);background:rgba(59,108,255,.20);top:-32vh;right:-24vw}
+.g2{width:min(420px,100vw);height:min(420px,100vw);background:rgba(47,79,216,.16);bottom:-24vh;left:-22vw}
+
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:48px 20px 40px;
+      display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+
+/* ---------- topo ---------- */
+.topo{text-align:center;margin-bottom:30px}
+.simbolo{
+  width:60px;height:76px;margin:0 auto 18px;background:var(--grad);
+  -webkit-mask:url("/assets/is7-simbolo.webp") no-repeat center / contain;
+          mask:url("/assets/is7-simbolo.webp") no-repeat center / contain;
+}
+h1{font-family:var(--serif);font-weight:800;font-size:27px;letter-spacing:-.5px;margin:0 0 7px;line-height:1.2}
+.bio{margin:0;font-size:15px;color:var(--fg-muted);line-height:1.55}
+.local{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--fg-dim)}
+
+.prova{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 15px;
+  background:rgba(59,108,255,.11);border:1px solid rgba(91,140,255,.28);
+  border-radius:9999px;font-size:13px;color:#C5CBE0;
+}
+.estrelas{color:#FFC24B;letter-spacing:1px;font-size:12px}
+
+/* ---------- links ---------- */
+.lista{display:flex;flex-direction:column;gap:11px;margin:0;padding:0;list-style:none}
+.item{
+  display:flex;align-items:center;gap:14px;width:100%;
+  padding:16px 17px;min-height:64px;              /* alvo de toque folgado */
+  background:var(--surface);border:1px solid var(--line);border-radius:15px;
+  color:var(--fg);text-decoration:none;
+  transition:border-color .2s,transform .15s,background .2s;
+}
+.item:hover,.item:focus-visible{border-color:var(--accent-bright);background:#131B32;transform:translateY(-2px)}
+.item:active{transform:translateY(0)}
+/* foco visivel: quem navega por teclado precisa enxergar onde esta */
+.item:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
+
+.item-icone{
+  flex-shrink:0;width:42px;height:42px;border-radius:11px;
+  background:rgba(59,108,255,.13);border:1px solid rgba(91,140,255,.22);
+  display:flex;align-items:center;justify-content:center;
+}
+.item-icone svg{width:20px;height:20px;stroke:var(--accent-bright);fill:none;stroke-width:1.9;
+                stroke-linecap:round;stroke-linejoin:round}
+.item-txt{flex:1;min-width:0}
+.item-t{display:block;font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.3}
+.item-d{display:block;font-size:12.5px;color:var(--fg-muted);margin-top:3px;line-height:1.4}
+.item-seta{flex-shrink:0;width:17px;height:17px;stroke:var(--fg-dim);fill:none;stroke-width:2;
+           stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s,transform .2s}
+.item:hover .item-seta{stroke:var(--accent-bright);transform:translateX(3px)}
+
+/* o CTA principal se destaca dos demais */
+.item-destaque{background:var(--grad);border-color:transparent;box-shadow:0 12px 28px -14px rgba(59,108,255,.85)}
+.item-destaque:hover,.item-destaque:focus-visible{background:var(--grad);filter:brightness(1.07);border-color:transparent}
+.item-destaque .item-icone{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.26)}
+.item-destaque .item-icone svg{stroke:#fff}
+.item-destaque .item-d{color:rgba(255,255,255,.86)}
+.item-destaque .item-seta{stroke:rgba(255,255,255,.8)}
+
+/* ---------- rodape ---------- */
+.rodape{margin-top:auto;padding-top:34px;text-align:center}
+.redes{display:flex;justify-content:center;gap:11px;margin-bottom:18px}
+.rede{
+  width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--line);transition:border-color .2s,transform .15s;
+}
+.rede:hover,.rede:focus-visible{border-color:var(--accent-bright);transform:translateY(-2px)}
+.rede:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
+.rede svg{width:18px;height:18px;stroke:var(--fg-muted);fill:none;stroke-width:1.9;
+          stroke-linecap:round;stroke-linejoin:round}
+.rede:hover svg{stroke:var(--accent-bright)}
+.contato{margin:0;font-size:13px;color:var(--fg-dim);line-height:1.9}
+.contato a{color:var(--fg-muted);text-decoration:none}
+.contato a:hover{color:var(--accent-bright);text-decoration:underline}
+/* o cinza antigo (#4A5474) dava 2,65 de contraste — ilegivel no celular ao sol */
+.assina{margin:16px 0 0;font-size:11.5px;color:var(--fg-dim)}
+
+/* O banner de cookie nasce com bottom:92px pra nao cobrir o botao flutuante
+   do WhatsApp da home. Aqui nao existe esse botao, e o recuo joga o banner no
+   meio da lista — medido em tela de 390x844, ele tapava "Resultados no Google"
+   e "Site completo" inteiros. Como os links SAO o conteudo desta pagina, ele
+   desce pro rodape e encolhe. Prefixo body porque o consent.js injeta o style
+   dele depois deste, e sem isso a especificidade empata e ele ganha. */
+body .is7-cookie{bottom:12px;left:12px;right:12px;padding:15px 17px;border-radius:14px}
+body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
+body .is7-cookie-btns button{padding:9px 18px;font-size:13px;min-height:40px}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(min-width:560px){.wrap{padding-top:60px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+
+<main class="wrap">
+  <header class="topo">
+    <div class="simbolo" role="img" aria-label="Símbolo da IS7"></div>
+    <h1>IS7 Marketing Digital</h1>
+    <p class="bio">Sites que vendem e presença no Google para quem precisa ser encontrado.</p>
+    <span class="local">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Curitiba · Paraná
+    </span>
+    <div class="prova">
+      <span class="estrelas" aria-hidden="true">★★★★★</span>
+      <span>28 avaliações no Google</span>
+    </div>
+  </header>
+
+  <!-- Cada item e uma ancora de verdade: abre em nova aba, copia, chega pelo
+       teclado e passa autoridade pro destino. Os links internos levam UTM pra
+       o GA4 separar quem veio da bio do Instagram. -->
+  <ul class="lista">
+    <li>
+      <a class="item item-destaque" href="https://wa.me/5541987430349?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20e%20quero%20meu%20diagn%C3%B3stico%20gratuito." target="_blank" rel="noopener">
+        <span class="item-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.9-.9L3 20.5l1.6-4.8A8.4 8.4 0 0 1 3.6 11 8.4 8.4 0 0 1 12 2.6a8.4 8.4 0 0 1 9 8.9z"/></svg></span>
+        <span class="item-txt">
+          <strong class="item-t">Falar no WhatsApp</strong>
+          <span class="item-d">Diagnóstico gratuito do seu site e do seu Google</span>
+        </span>
+        <svg class="item-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="/portfolio?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=link_na_bio">
+        <span class="item-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <span class="item-txt">
+          <strong class="item-t">Portfólio de sites</strong>
+          <span class="item-d">Projetos entregues, print por print</span>
+        </span>
+        <svg class="item-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="/google-meu-negocio?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=link_na_bio">
+        <span class="item-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="item-txt">
+          <strong class="item-t">Resultados no Google</strong>
+          <span class="item-d">Prints reais do painel do Perfil da Empresa</span>
+        </span>
+        <svg class="item-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="/?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=link_na_bio">
+        <span class="item-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+        <span class="item-txt">
+          <strong class="item-t">Site completo da IS7</strong>
+          <span class="item-d">Serviços, método de trabalho e avaliações</span>
+        </span>
+        <svg class="item-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="/blog?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=link_na_bio">
+        <span class="item-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M8 8h6M8 12h6M8 16h4"/></svg></span>
+        <span class="item-txt">
+          <strong class="item-t">Blog</strong>
+          <span class="item-d">Quanto custa um site, como aparecer no Maps e mais</span>
+        </span>
+        <svg class="item-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="item" href="https://www.instagram.com/guilherme.is7/" target="_blank" rel="noopener">
+        <span class="item-icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+        <span class="item-txt">
+          <strong class="item-t">Instagram</strong>
+          <span class="item-d">@guilherme.is7 · dicas de Google e sites</span>
+        </span>
+        <svg class="item-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <footer class="rodape">
+    <div class="redes">
+      <a class="rede" href="https://www.instagram.com/guilherme.is7/" target="_blank" rel="noopener" aria-label="Instagram da IS7">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      </a>
+      <a class="rede" href="https://wa.me/5541987430349" target="_blank" rel="noopener" aria-label="WhatsApp da IS7">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.9-.9L3 20.5l1.6-4.8A8.4 8.4 0 0 1 3.6 11 8.4 8.4 0 0 1 12 2.6a8.4 8.4 0 0 1 9 8.9z"/></svg>
+      </a>
+      <a class="rede" href="mailto:guilherme@is7mkt.com.br" aria-label="Enviar e-mail para a IS7">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+      </a>
+    </div>
+    <p class="contato">
+      <a href="tel:+5541987430349">(41) 98743-0349</a> ·
+      <a href="mailto:guilherme@is7mkt.com.br">guilherme@is7mkt.com.br</a>
+    </p>
+    <p class="assina">© 2026 IS7 Marketing Digital · Curitiba, PR</p>
+  </footer>
+</main>
+
+<script src="site_v2/consent.js"></script>
+<script>
+/* O banner e position:fixed, entao mesmo no rodape ele cobriria o telefone e o
+   e-mail enquanto a pessoa nao decidir. Este respiro nasce com ele e sai junto
+   — deixar o padding fixo abriria um vao no fim da pagina pra quem ja escolheu. */
+(function () {
+  var caixa = document.querySelector(".wrap");
+  if (!caixa) return;
+  function ajustar() {
+    var banner = document.querySelector(".is7-cookie");
+    caixa.style.paddingBottom = banner ? (banner.offsetHeight + 26) + "px" : "";
+  }
+  ajustar();
+  new MutationObserver(ajustar).observe(document.body, { childList: true });
+})();
+</script>
+</body>
+</html>

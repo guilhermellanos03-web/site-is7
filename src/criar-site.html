@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Guilherme Llanos | Sites que vendem</title>
+<meta name="description" content="Sites e landing pages 100% personalizados, feitos para converter no WhatsApp. Por Guilherme Llanos, criador de sites. Curitiba e todo o Brasil."/>
+
+<!-- noindex por enquanto: e um MODELO local, vai pro link da bio quando aprovado.
+     Quando publicar, decidir se indexa (hoje a home e o /portfolio ja rankeiam
+     por criacao de site; indexar esta tambem pode dividir a forca). -->
+<meta name="robots" content="noindex,nofollow"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Guilherme Llanos | Sites que vendem"/>
+<meta property="og:description" content="Não apenas bonito, mas construído para converter."/>
+<meta property="og:image" content="https://is7mkt.com.br/assets/is7-og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="theme-color" content="#070A14"/>
+<link rel="icon" href="/assets/is7-simbolo.webp" type="image/webp"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"/></noscript>
+
+<style>
+/* Fallbacks com metrica casada: mesma tecnica que zerou o CLS da home. */
+@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:113.35%;ascent-override:85.79%;descent-override:22.25%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.12%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
+
+:root{
+  --bg:#070A14; --bg-2:#0A0F1E; --profundo:#04070F;
+  --surface:#0E1426; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
+  --fg:#F4F6FB; --fg-muted:#98A1BC; --fg-dim:#737EA2;
+  --accent:#3B6CFF; --accent-2:#2F4FD8; --accent-bright:#5B8CFF;
+  --gelo:#DCE8FF; --gelo-2:#9FBEF5;
+  --grad:linear-gradient(118deg,#2F4FD8 0%,#3B6CFF 55%,#4A7BFF 100%);
+  --wa:#25D366;
+  --serif:'Montserrat','Montserrat Fallback',system-ui,sans-serif;
+  --sans:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+
+/* reveal ao rolar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+/* grao de filme, identico ao da home */
+.grao{position:fixed;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;z-index:1;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grao{0%{transform:translate(0,0)}20%{transform:translate(-10%,5%)}40%{transform:translate(-5%,15%)}60%{transform:translate(15%,0)}80%{transform:translate(-15%,0)}100%{transform:translate(5%,0)}}
+.js .grao{animation:grao 1.1s steps(1) infinite}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.scrolled{background:rgba(7,10,20,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none}
+.simbolo{width:26px;height:33px;background:var(--grad);
+  -webkit-mask:url("/assets/is7-simbolo.webp") no-repeat center / contain;
+          mask:url("/assets/is7-simbolo.webp") no-repeat center / contain}
+.marca b{font-family:var(--serif);font-weight:800;font-size:15.5px;letter-spacing:-.3px}
+.marca span{font-size:11.5px;color:var(--fg-dim);display:block;margin-top:-2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--sans);font-weight:600;
+  border-radius:9999px;text-decoration:none;cursor:pointer;border:0;transition:filter .2s,transform .15s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--grad);color:#fff;padding:14px 28px;font-size:15px;box-shadow:0 14px 30px -12px rgba(59,108,255,.7)}
+.btn-p:hover{filter:brightness(1.08)}
+.btn-g{background:transparent;color:var(--fg);border:1px solid var(--line-2);padding:13px 26px;font-size:15px}
+.btn-g:hover{border-color:var(--accent-bright)}
+.btn-hdr{padding:10px 20px;font-size:13.5px}
+
+/* =========================================================================
+   DOBRAS 1 e 2 — design que o Guilherme montou fora e mandou pronto
+   ("Abyssal Tech"), portado pra ca sem o Tailwind CDN (runtime de ~300 KB
+   que a propria Tailwind proibe em producao) e com estas correcoes:
+   - no codigo original o iceberg NUNCA aparecia: o container dele ficava
+     ATRAS do fundo opaco das secoes. Aqui as duas dobras sao transparentes
+     e o cenario (gradiente + iceberg + linha d'agua) vive numa camada
+     propria embaixo delas;
+   - a imagem era um link temporario do googleusercontent (expira); virou o
+     assets/iceberg.webp local, ja otimizado e com marca d'agua removida;
+   - mix-blend-mode screen na imagem: o ceu preto dela some no fundo e so o
+     gelo fica, entao ela funde em qualquer ponto do gradiente.
+   ========================================================================= */
+.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-bright)}
+.h2{font-family:var(--serif);font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:clamp(28px,3.6vw,46px);margin:14px 0 0}
+.fundo-lead{max-width:560px;margin:18px auto 0;color:var(--fg-muted);font-size:16px}
+.label-tec{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---- cenario das duas dobras (camada de fundo) ---- */
+.cenario{position:absolute;top:0;left:0;right:0;height:200vh;overflow:hidden;pointer-events:none;z-index:0}
+.cenario-bg{position:absolute;inset:0;
+  background:linear-gradient(180deg,#02040a 0%,#010205 78%,var(--bg) 100%)}
+.cenario-bg::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(59,108,255,.08) 0%,transparent 60%)}
+/* pontilhado sutil so na metade submersa */
+.cenario-bg::after{content:"";position:absolute;left:0;right:0;top:100vh;bottom:0;opacity:.03;
+  background-image:radial-gradient(#ffffff 1px,transparent 1px);background-size:30px 30px}
+/* O iceberg ancora no lado DIREITO (pedido do Guilherme: escrita a esquerda,
+   iceberg a direita), levemente sangrado pra fora da tela, atravessando a
+   fronteira das dobras. */
+/* O iceberg agora e VETOR (SVG desenhado no estilo da referencia: facetado,
+   topo com luz de sol, corpo teal). Fundo 100% transparente: nao existe borda
+   nem retangulo pra esconder, entao a mascara e o blend da versao em foto
+   sairam. O desenho escala sem perder qualidade em qualquer tela. */
+#ice-parallax{position:absolute;left:auto;right:-8vw;width:min(70vw,1000px);height:auto;
+  /* alinha a linha d'agua do DESENHO (y=201 de 646 = 31,1% da altura) com a
+     fronteira das dobras em 100vh */
+  top:calc(100vh - min(70vw,1000px)*.3874);
+  will-change:transform;overflow:visible}
+.linha-agua{position:absolute;top:calc(100vh - 1px);left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(59,108,255,.5),transparent);
+  box-shadow:0 0 20px rgba(59,108,255,.8)}
+
+/* ---- dobra 1 ---- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 120px;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);color:#fff}
+.badge svg{width:15px;height:15px;stroke:var(--accent-bright);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero h1{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;
+  font-size:clamp(34px,5.8vw,80px);
+  background:linear-gradient(180deg,#FFFFFF 0%,#a2b1ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+/* NAO usar opacity aqui: filho com opacity dentro de background-clip:text
+   vira camada propria e o texto some (o codigo original tinha esse bug e a
+   segunda linha do titulo nunca renderizava). Cor solida com alfa da o mesmo
+   visual sem quebrar o clip. */
+.hero h1 .dim{-webkit-text-fill-color:rgba(162,177,255,.72);color:rgba(162,177,255,.72);font-weight:500}
+.glass{background:rgba(2,4,10,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.08)}
+.hero-sub{max-width:640px;margin:34px 0 0;padding:22px 26px;border-left:2px solid var(--accent-bright);
+  border-radius:0 14px 14px 0;font-size:clamp(15.5px,1.4vw,18px);color:#c3c5d8;line-height:1.6}
+.hero-sub strong{display:block;margin-top:12px;color:#fff;font-weight:600}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn-tec{display:inline-flex;align-items:center;gap:9px;padding:16px 30px;border-radius:6px;cursor:pointer;
+  text-decoration:none;transition:box-shadow .3s,background .3s,border-color .3s}
+.btn-tec svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-tec.p{background:var(--grad);color:#fff;border:1px solid transparent}
+.btn-tec.p:hover{box-shadow:0 0 20px rgba(59,108,255,.3)}
+.btn-tec.g{border:1px solid rgba(255,255,255,.10);color:#fff;background:transparent}
+.btn-tec.g:hover{background:rgba(255,255,255,.05)}
+.mergulhe{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:6px;opacity:.5;color:#fff}
+.mergulhe span{font-family:var(--mono),monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.mergulhe svg{width:14px;height:14px;stroke:var(--accent-bright);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes quica{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
+.js .mergulhe{animation:quica 1.6s ease-in-out infinite}
+
+/* ---- dobra 2 ---- */
+/* justify flex-start: o titulo "O que ninguem ve..." fica no TOPO da dobra,
+   nao no meio (pedido do Guilherme) */
+.submerso{position:relative;min-height:120vh;padding:90px 0 120px;z-index:2;display:flex;flex-direction:column;justify-content:flex-start}
+/* flex-column + margin:auto encolheria o wrap pro conteudo (mesmo caso do
+   .nodes): sem width:100% o texto largava da posicao errada */
+.submerso .wrap{width:100%}
+.submerso .h2 em{color:var(--accent-bright);font-style:italic;font-weight:400}
+.submerso-lead{max-width:680px;margin:24px auto 0;padding:22px 26px;border-radius:14px;
+  font-size:16.5px;color:#c3c5d8;line-height:1.65}
+/* area dos nos: os itens do caderno ligados por linha em volta do iceberg */
+/* Com o texto a esquerda, os nos nao ficam ABAIXO dele: viram uma coluna
+   absoluta na metade direita da secao, lado a lado com o texto, cobrindo o
+   iceberg da linha d'agua ate o rabo. Os --t dos nos vao so ate ~64% porque
+   dali pra baixo o berg ja afinou e acabou. */
+.nodes{position:absolute;right:0;top:30px;bottom:30px;width:60%}
+.node{position:absolute;top:var(--t);display:flex;align-items:center;gap:14px;color:#fff;white-space:nowrap;
+  transition:transform .3s,text-shadow .3s;
+  /* labels da direita ficam sobre o gelo claro: a sombra garante a leitura */
+  text-shadow:0 1px 10px rgba(2,4,10,.85)}
+/* TODA seta aponta PRO iceberg (correcao pedida pelo Guilherme):
+   esq = label a esquerda do berg, linha sai pela DIREITA do texto e o ponto
+   luminoso fica na ponta que encosta no gelo; dir = espelhado. */
+.node.esq{left:var(--l);text-align:right}
+.node.dir{right:var(--l);flex-direction:row-reverse}
+.node:hover{transform:translateY(-2px);text-shadow:0 0 15px rgba(255,255,255,.5)}
+.ptr{position:relative;width:var(--w,80px);height:1px;background:rgba(59,108,255,.3);transform:rotate(var(--r,0deg));transition:background .3s}
+.node.esq .ptr{transform-origin:left center}
+.node.dir .ptr{transform-origin:right center}
+.node:hover .ptr{background:rgba(59,108,255,.8)}
+.ptr::after{content:"";position:absolute;top:-3px;width:6px;height:6px;border-radius:50%;
+  background:var(--accent-bright);box-shadow:0 0 10px var(--accent-bright)}
+.node.esq .ptr::after{right:0}
+.node.dir .ptr::after{left:0}
+/* setas da dobra 1 (a ponta do iceberg) */
+.hero-tags{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* a luz que segue o mouse sobre o gelo (aprovada na versao anterior, mantida) */
+.ice-luz{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;mix-blend-mode:screen;z-index:1;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,40%),rgba(210,232,255,.30),rgba(120,170,255,.08) 45%,transparent 68%)}
+.submerso:hover .ice-luz{opacity:1}
+/* imagem inline so pro celular (o cenario parallax e desktop) */
+.ice-mob{display:none}
+
+@media(max-width:860px){
+  .cenario{display:none}
+  /* sem o cenario, as dobras pintam o proprio fundo */
+  .hero{background:radial-gradient(circle at 50% 0%,rgba(59,108,255,.08) 0%,#02040a 60%);min-height:0;padding:80px 0 90px}
+  .submerso{background:linear-gradient(180deg,#02040a 0%,#010205 70%,var(--bg) 100%);min-height:0;padding:80px 0}
+  .ice-mob{display:block;width:min(86vw,420px);height:auto;margin:34px auto 0}
+  .hero-tags{display:none}
+  .nodes{position:static;width:100%;height:auto;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 4px}
+  .node,.node.esq,.node.dir{position:static;white-space:normal;justify-content:flex-start;text-align:left;flex-direction:row;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}
+  .node .ptr{display:none}
+  .node::before{content:"";width:6px;height:6px;border-radius:50%;flex-shrink:0;
+    background:var(--accent-bright);box-shadow:0 0 8px var(--accent-bright)}
+  .mergulhe{display:none}
+}
+
+/* ---------- portfolio empilhado ---------- */
+.port{padding:100px 0 60px;background:var(--bg)}
+.pilha{max-width:760px;margin:60px auto 0}
+.pcard{position:sticky;top:86px;margin-bottom:46px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line-2);background:var(--surface);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.85);transform-origin:top center}
+.pbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--bg-2);border-bottom:1px solid var(--line)}
+.pbar i{width:10px;height:10px;border-radius:50%;display:block}
+.purl{flex:1;background:var(--bg);border-radius:6px;padding:4px 12px;font-size:11px;color:var(--fg-dim);
+  font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pimg{height:min(420px,52vw);overflow:hidden;position:relative}
+.pimg img{width:100%;height:auto}
+.pleg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.pleg b{font-family:var(--serif);font-size:15px}
+.pleg span{font-size:12.5px;color:var(--fg-muted)}
+.port-cta{text-align:center;margin-top:8px}
+
+/* ---------- quem faz ---------- */
+.sobre{padding:100px 0;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sobre-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;
+  background:linear-gradient(160deg,#0E1426,#0A0F1E);border:1px solid var(--line-2)}
+.foto img{width:100%;height:100%;object-fit:cover}
+.foto-slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--fg-dim);font-size:13px;text-align:center;padding:20px}
+.foto-slot .simbolo{width:54px;height:68px;opacity:.5}
+.foto-selo{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(7,10,20,.82);backdrop-filter:blur(8px);
+  border:1px solid var(--line-2);border-radius:14px;padding:12px 16px}
+.foto-selo b{font-family:var(--serif);font-size:14.5px;display:block}
+.foto-selo span{font-size:12px;color:var(--fg-muted)}
+.sobre-nums{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
+.sobre-nums b{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--accent-bright);display:block;line-height:1}
+.sobre-nums span{font-size:12.5px;color:var(--fg-muted)}
+.sobre p{color:var(--fg-muted);font-size:16px;margin:18px 0 0}
+.sobre p b{color:var(--fg)}
+.sobre-cred{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px;
+  background:rgba(59,108,255,.10);border:1px solid rgba(91,140,255,.28);border-radius:9999px;
+  font-size:13.5px;font-weight:600;color:var(--gelo)}
+.sobre-cred svg{width:17px;height:17px;stroke:var(--accent-bright);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- quiz ---------- */
+.quiz{padding:100px 0;background:var(--bg);position:relative;overflow:hidden}
+.qbox{max-width:620px;margin:46px auto 0;background:var(--surface);border:1px solid var(--line-2);
+  border-radius:24px;padding:34px;position:relative;z-index:2;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
+.qprog{display:flex;gap:7px;margin-bottom:26px}
+.qprog i{height:4px;flex:1;border-radius:9999px;background:var(--line-2);transition:background .3s}
+.qprog i.on{background:var(--accent-bright)}
+.qpergunta{font-family:var(--serif);font-weight:800;font-size:21px;letter-spacing:-.3px;margin:0 0 20px;min-height:56px}
+.qops{display:flex;flex-direction:column;gap:11px}
+.qop{text-align:left;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  font-family:var(--sans);font-size:15px;color:var(--fg);cursor:pointer;
+  transition:border-color .2s,background .2s,transform .15s;display:flex;align-items:center;gap:12px}
+.qop:hover{border-color:var(--accent-bright);background:#111A33}
+.qop:active{transform:scale(.99)}
+.qop i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
+.qvoltar{margin-top:18px;background:none;border:0;color:var(--fg-dim);font-size:13px;cursor:pointer;padding:6px 2px;font-family:var(--sans)}
+.qvoltar:hover{color:var(--fg-muted)}
+.qfinal{text-align:center;display:none}
+.qfinal.on{display:block}
+.qfinal .check{width:60px;height:60px;border-radius:50%;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.4);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.qfinal .check svg{width:28px;height:28px;stroke:var(--wa);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.qresumo{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0 24px;text-align:left;font-size:13.5px;color:var(--fg-muted)}
+.qresumo b{color:var(--fg)}
+.btn-wa{background:var(--wa);color:#04210F;padding:16px 30px;font-size:15.5px;font-weight:700;width:100%}
+.btn-wa:hover{filter:brightness(1.06)}
+
+/* ---------- faq ---------- */
+.faq{padding:90px 0;background:var(--bg-2);border-top:1px solid var(--line)}
+.faq-lista{max-width:680px;margin:40px auto 0;display:flex;flex-direction:column;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+details[open]{border-color:rgba(91,140,255,.4)}
+summary{list-style:none;cursor:pointer;padding:19px 22px;font-family:var(--serif);font-weight:700;font-size:15.5px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:18px;height:18px;stroke:var(--accent-bright);fill:none;stroke-width:2.4;stroke-linecap:round;flex-shrink:0;transition:transform .3s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 20px;font-size:14.5px;color:var(--fg-muted)}
+
+/* ---------- cta final ---------- */
+.final{padding:110px 0;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
+.final .h2{font-size:clamp(30px,4.4vw,54px)}
+.final p{color:var(--fg-muted);max-width:480px;margin:20px auto 0;font-size:16.5px}
+
+/* ---------- rodape ---------- */
+.rodape{border-top:1px solid var(--line);padding:34px 0;background:var(--bg)}
+.rodape .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.rodape p{margin:0;font-size:12.5px;color:var(--fg-dim)}
+.rodape a{color:var(--fg-muted);text-decoration:none}
+.rodape a:hover{color:var(--accent-bright)}
+
+/* fab whatsapp */
+.fab{position:fixed;right:20px;bottom:20px;z-index:80;width:56px;height:56px;border-radius:9999px;background:var(--wa);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.55);transition:transform .25s}
+.fab:hover{transform:scale(1.07)}
+
+/* banner de cookie desce pro rodape (nao ha FAB da home aqui em cima dele) */
+body .is7-cookie{bottom:12px;left:12px;right:12px;max-width:390px;padding:15px 17px;border-radius:14px}
+body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
+@media(max-width:600px){body .is7-cookie{right:86px;max-width:none}}
+
+/* ---------- responsivo ---------- */
+@media(max-width:860px){
+  .sobre-grid{grid-template-columns:1fr;gap:34px}
+  .foto{max-width:340px;margin:0 auto}
+  .hero{min-height:0;padding:56px 0 130px}
+  .pcard{top:76px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:clamp(36px,11vw,44px)}
+  .qbox{padding:24px 18px}
+  .hero-ctas .btn-tec{width:100%;justify-content:center}
+  .pimg{height:56vw}
+  /* header apertado em 390px: some o subtitulo e o botao encolhe.
+     Seletor aninhado de proposito: .marca span pegaria tambem o span
+     externo que embrulha o nome e apagaria a marca inteira. */
+  .marca span span{display:none}
+  .marca b{font-size:14px}
+  .btn-hdr{padding:9px 14px;font-size:12.5px}
+}
+
+/* ---------- menos movimento ---------- */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="grao" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-row">
+    <!-- so logo e nome, sem botao e sem subtitulo (pedido do Guilherme) -->
+    <a class="marca" href="#topo" aria-label="Guilherme Llanos, IS7">
+      <span class="simbolo" role="img" aria-label="Símbolo IS7"></span>
+      <span><b>Guilherme Llanos</b></span>
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- Cenario das dobras 1 e 2: gradiente + iceberg + linha d'agua numa
+       camada propria, ATRAS do conteudo. No codigo original essa camada
+       ficava embaixo de secoes com fundo opaco e o iceberg nunca aparecia. -->
+  <div class="cenario" aria-hidden="true">
+    <div class="cenario-bg"></div>
+    <!-- Iceberg vetorial, estilo da referencia do Guilherme: facetado como um
+         desenho, topo iluminado por sol, corpo teal afundando no escuro.
+         A arte vive em <g id="berg-art"> e e reaproveitada no mobile via <use>. -->
+    <svg id="ice-parallax" viewBox="0 0 520 646" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gSolA" x1="0" y1="0" x2=".7" y2="1">
+          <stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#EFC964"/><stop offset="1" stop-color="#D9A63F"/>
+        </linearGradient>
+        <linearGradient id="gSolB" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F5DFA0"/><stop offset="1" stop-color="#C08F35"/>
+        </linearGradient>
+        <linearGradient id="gGeloSombra" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#D5E2F7"/><stop offset="1" stop-color="#8FA9DC"/>
+        </linearGradient>
+        <linearGradient id="gGeloSombra2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9FB4DF"/><stop offset="1" stop-color="#64749F"/>
+        </linearGradient>
+        <linearGradient id="gCorpo" x1=".5" y1="0" x2=".5" y2="1">
+          <stop offset="0" stop-color="#3E8FA8"/><stop offset=".45" stop-color="#1E5570"/><stop offset="1" stop-color="#0A2334"/>
+        </linearGradient>
+        <linearGradient id="gCorpoClaro" x1="0" y1="0" x2=".6" y2="1">
+          <stop offset="0" stop-color="#7CC7D8"/><stop offset="1" stop-color="#2E7690"/>
+        </linearGradient>
+        <linearGradient id="gCorpoEscuro" x1=".5" y1="0" x2=".5" y2="1">
+          <stop offset="0" stop-color="#16405A"/><stop offset="1" stop-color="#071A28"/>
+        </linearGradient>
+        <linearGradient id="gAgua" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#8FD4E8" stop-opacity="0"/><stop offset=".5" stop-color="#8FD4E8" stop-opacity=".75"/><stop offset="1" stop-color="#8FD4E8" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="gBrilho" cx=".5" cy=".35" r=".65">
+          <stop offset="0" stop-color="#2E7A96" stop-opacity=".38"/><stop offset="1" stop-color="#2E7A96" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="berg-art">
+        <!-- halo submerso -->
+        <ellipse cx="272" cy="360" rx="205" ry="200" fill="url(#gBrilho)"/>
+        <!-- feixes de luz descendo da superficie -->
+        <polygon points="196,206 236,206 172,470 128,470" fill="#BFE8F5" opacity=".05"/>
+        <polygon points="300,206 330,206 372,430 332,430" fill="#BFE8F5" opacity=".04"/>
+        <!-- ================= corpo submerso (facetado) ================= -->
+        <polygon points="140,203 410,203 432,255 405,320 418,362 378,442 328,522 284,592 258,638 232,560 214,498 186,420 150,340 122,262" fill="url(#gCorpo)"/>
+        <polygon points="140,203 258,203 244,300 196,352 150,340 122,262" fill="url(#gCorpoClaro)" opacity=".55"/>
+        <polygon points="258,203 410,203 432,255 405,320 340,330 288,282 244,300" fill="url(#gCorpoClaro)" opacity=".35"/>
+        <polygon points="196,352 244,300 288,282 340,330 322,412 262,462 214,430 186,420 150,340" fill="url(#gCorpo)" opacity=".85"/>
+        <polygon points="405,320 418,362 378,442 340,470 322,412 340,330" fill="url(#gCorpoEscuro)" opacity=".9"/>
+        <polygon points="150,340 186,420 214,498 232,560 214,430" fill="url(#gCorpoEscuro)" opacity=".85"/>
+        <polygon points="322,412 340,470 328,522 284,592 258,638 232,560 262,462" fill="url(#gCorpoEscuro)"/>
+        <polygon points="214,430 262,462 232,560" fill="#0E2B3F" opacity=".8"/>
+        <polygon points="288,282 340,330 322,412 262,462 244,300" fill="#2E7690" opacity=".35"/>
+        <!-- rachaduras de gelo -->
+        <polyline points="244,300 262,462 258,638" fill="none" stroke="#9FE0EE" stroke-width="1.4" opacity=".22"/>
+        <polyline points="150,340 214,430 232,560" fill="none" stroke="#9FE0EE" stroke-width="1.2" opacity=".16"/>
+        <polyline points="405,320 340,330 322,412" fill="none" stroke="#9FE0EE" stroke-width="1.2" opacity=".18"/>
+        <polyline points="140,203 244,300 288,282 410,203" fill="none" stroke="#BFE8F5" stroke-width="1.4" opacity=".28"/>
+        <!-- ================= linha d'agua ================= -->
+        <rect x="30" y="197" width="460" height="6" fill="url(#gAgua)" opacity=".8"/>
+        <rect x="60" y="199" width="400" height="1.4" fill="#DFF4FB" opacity=".55"/>
+        <!-- ================= pico acima da agua ================= -->
+        <!-- faces iluminadas pelo sol (esquerda) -->
+        <polygon points="258,52 222,92 258,132" fill="url(#gSolA)"/>
+        <polygon points="222,92 205,122 258,132" fill="url(#gSolB)"/>
+        <polygon points="205,122 172,140 232,172 258,132" fill="url(#gSolA)" opacity=".92"/>
+        <polygon points="172,140 150,166 128,199 232,199 232,172" fill="#F2E3B2"/>
+        <polygon points="258,52 258,132 282,120" fill="#FFF7D6"/>
+        <!-- faces na sombra (direita, gelo azul) -->
+        <polygon points="258,52 282,120 298,102" fill="url(#gGeloSombra)"/>
+        <polygon points="258,132 282,120 296,162" fill="#A9BEE6"/>
+        <polygon points="298,102 340,128 296,162 282,120" fill="url(#gGeloSombra)"/>
+        <polygon points="340,128 376,158 320,192 296,162" fill="url(#gGeloSombra2)"/>
+        <polygon points="376,158 415,199 300,199 320,192" fill="#66799E"/>
+        <polygon points="232,172 232,199 300,199 320,192 296,162 258,132" fill="#B9CBEB"/>
+        <!-- contato com a agua -->
+        <rect x="128" y="196" width="287" height="4" fill="#7FB6CF" opacity=".5"/>
+      </g>
+    </svg>
+    <div class="linha-agua"></div>
+  </div>
+
+  <!-- ============ DOBRA 1: acima da linha d'agua ============ -->
+  <section class="hero">
+    <div class="wrap" style="position:relative;z-index:2">
+      <h1 class="rv">Transmita uma imagem de qualidade.<br/><span class="dim">Atraia mais. Venda mais.</span></h1>
+      <div class="hero-sub glass rv">
+        Entregamos o que todos esperam: design estonteante, copy persuasiva e uma estética premium.
+        <strong>Não apenas bonito, mas construído para converter.</strong>
+      </div>
+      <div class="hero-ctas rv">
+        <a class="btn-tec p label-tec" href="#quiz">Iniciar projeto
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn-tec g label-tec" href="#portfolio">Ver portfólio
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <!-- o que todo mundo sabe sobre criacao de site: setas puxando a PONTA
+         do iceberg, que aparece no fim desta dobra -->
+    <div class="hero-tags" aria-hidden="true">
+      <div class="node esq rv" style="--t:70%;--l:47%;--w:130px;--r:14deg"><span class="label-tec">Escrita bonita</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:79%;--l:51%;--w:120px;--r:8deg"><span class="label-tec">Copy persuasiva</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:88%;--l:55%;--w:110px;--r:2deg"><span class="label-tec">Design bonito</span><i class="ptr"></i></div>
+    </div>
+    <div class="mergulhe" aria-hidden="true">
+      <span>Mergulhe</span>
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ DOBRA 2: abaixo da linha d'agua ============ -->
+  <section class="submerso" id="profundo">
+    <div class="ice-luz" id="ice-luz" aria-hidden="true"></div>
+    <!-- texto a esquerda, como na dobra 1; o iceberg ocupa a direita -->
+    <div class="wrap" style="position:relative;z-index:2">
+      <div style="max-width:560px">
+        <span class="eyebrow rv label-tec">A parte que ninguém vê</span>
+        <h2 class="h2 rv">O que ninguém vê, mas que faz <em>toda a diferença.</em></h2>
+        <p class="submerso-lead glass rv" style="border-radius:14px;margin-left:0">Projetos 100% personalizados, sem templates prontos. Sob a superfície de um design deslumbrante roda uma máquina de engenharia de conversão.</p>
+      </div>
+      <svg class="ice-mob rv" viewBox="0 0 520 646" aria-hidden="true"><use href="#berg-art"/></svg>
+    </div>
+    <!-- Com o iceberg a direita, a coluna "esq" fica no meio da tela apontando
+         pra ele, e a "dir" cola na borda direita. Os --l acompanham o formato
+         do berg: largo em cima, afunilando embaixo — por isso os de baixo da
+         coluna esq avancam mais pro centro. -->
+    <div class="nodes">
+      <div class="node esq rv" style="--t:4%;--l:2%;--w:90px;--r:10deg"><span class="label-tec">Mapa de calor</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:15%;--l:6%;--w:75px;--r:4deg"><span class="label-tec">Back-end</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:26%;--l:3%;--w:105px;--r:-3deg"><span class="label-tec">Viés cognitivo</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:37%;--l:9%;--w:85px;--r:-10deg"><span class="label-tec">Empilhamento<br/>de crenças</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:48%;--l:15%;--w:110px;--r:-18deg"><span class="label-tec">Neuromarketing</span><i class="ptr"></i></div>
+      <div class="node esq rv" style="--t:59%;--l:21%;--w:115px;--r:-26deg"><span class="label-tec">Psicologia<br/>das cores</span><i class="ptr"></i></div>
+      <div class="node dir rv" style="--t:9%;--l:4%;--w:70px;--r:-8deg"><span class="label-tec">Modelagem 3D</span><i class="ptr"></i></div>
+      <div class="node dir rv" style="--t:20%;--l:6%;--w:60px;--r:0deg"><span class="label-tec">Animações</span><i class="ptr"></i></div>
+      <div class="node dir rv" style="--t:31%;--l:3%;--w:80px;--r:6deg"><span class="label-tec">Análise de dados</span><i class="ptr"></i></div>
+      <div class="node dir rv" style="--t:42%;--l:6%;--w:80px;--r:14deg"><span class="label-tec">Funil de vendas</span><i class="ptr"></i></div>
+      <div class="node dir rv" style="--t:53%;--l:11%;--w:90px;--r:22deg"><span class="label-tec">Identidade visual</span><i class="ptr"></i></div>
+      <div class="node dir rv" style="--t:64%;--l:17%;--w:80px;--r:30deg"><span class="label-tec">Gatilhos mentais</span><i class="ptr"></i></div>
+    </div>
+  </section>
+
+  <!-- ============ DOBRA 3: portfolio que empilha no scroll ============ -->
+  <section class="port" id="portfolio">
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow rv">Projetos reais</span>
+      <h2 class="h2 rv">Sites que já estão vendendo por aí</h2>
+    </div>
+    <div class="wrap"><div class="pilha" id="pilha">
+
+      <article class="pcard">
+        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">neosorrisocuritiba.com.br</span></div>
+        <div class="pimg"><img src="assets/portfolio/card/neo-sorriso-curitiba.webp" alt="Site da Neo Sorriso, odontologia em Curitiba" loading="lazy" width="720" height="405"/></div>
+        <div class="pleg"><b>Neo Sorriso</b><span>Odontologia, Curitiba</span></div>
+      </article>
+
+      <article class="pcard">
+        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">fabiguinchocampinas.com.br</span></div>
+        <div class="pimg"><img src="assets/portfolio/card/fabiguinhocampinas.webp" alt="Site da Fabi Guincho, guincho 24h em Campinas" loading="lazy" width="720" height="405"/></div>
+        <div class="pleg"><b>Fabi Guincho</b><span>Guincho 24h, Campinas</span></div>
+      </article>
+
+      <article class="pcard">
+        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">mkvinhos.com.br</span></div>
+        <div class="pimg"><img src="assets/portfolio/card/mk-vinhos.webp" alt="Loja virtual da MK Vinhos" loading="lazy" width="720" height="405"/></div>
+        <div class="pleg"><b>MK Vinhos</b><span>Loja virtual, Curitiba</span></div>
+      </article>
+
+      <article class="pcard">
+        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">Esmalteria da Rê</span></div>
+        <div class="pimg"><img src="assets/portfolio/card/esmalteria-da-re.webp" alt="Site da Esmalteria da Rê" loading="lazy" width="720" height="405"/></div>
+        <div class="pleg"><b>Esmalteria da Rê</b><span>Estética, Campinas</span></div>
+      </article>
+
+    </div></div>
+    <div class="port-cta rv">
+      <a class="btn btn-g" href="https://is7mkt.com.br/portfolio" target="_blank" rel="noopener">Ver o portfólio completo</a>
+    </div>
+  </section>
+
+  <!-- ============ DOBRA 4: quem faz ============ -->
+  <section class="sobre">
+    <div class="wrap sobre-grid">
+      <div class="foto rv">
+        <!-- FOTO: colocar assets/guilherme/perfil.webp (retrato 4:5). Enquanto
+             nao existe, o slot abaixo aparece no lugar. -->
+        <img src="assets/guilherme/perfil.webp" alt="Guilherme Llanos" loading="lazy" id="foto-guilherme"/>
+        <div class="foto-slot" id="foto-slot" style="display:none">
+          <span class="simbolo"></span>
+          <span>Sua foto entra aqui<br/>(retrato vertical, fundo escuro)</span>
+        </div>
+        <div class="foto-selo">
+          <b>Guilherme Llanos</b>
+          <span>Criador de sites, Curitiba PR</span>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow rv">Quem faz</span>
+        <h2 class="h2 rv">Sem agência gigante.<br/>Você fala direto com quem constrói.</h2>
+        <p class="rv">Sou o Guilherme, fundador da <b>IS7 Marketing Digital</b>. Há 5 anos crio sites e presença no Google para negócios que precisam ser encontrados: guincho, odontologia, estética, food truck, moda, advocacia.</p>
+        <p class="rv">Cada projeto que entrego passa pela minha mão, do primeiro rascunho ao site no ar. <b>Sem intermediário, sem fila de atendimento</b>, e com uma obsessão: seu site tem que pagar o próprio investimento.</p>
+        <p class="rv sobre-cred">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+          Graduado pela UniCuritiba
+        </p>
+        <div class="sobre-nums rv">
+          <div><b>+100</b><span>projetos entregues</span></div>
+          <div><b>5.0</b><span>28 avaliações no Google</span></div>
+          <div><b>95+</b><span>nota de velocidade</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOBRA 5: quiz ============ -->
+  <section class="quiz" id="quiz">
+    <div class="glow" style="width:460px;height:460px;background:rgba(59,108,255,.16);top:-140px;left:50%;transform:translateX(-50%)"></div>
+    <div class="wrap" style="text-align:center;position:relative;z-index:2">
+      <span class="eyebrow rv">Diagnóstico gratuito</span>
+      <h2 class="h2 rv">4 respostas e eu te digo<br/>o que o seu negócio precisa</h2>
+      <p class="fundo-lead rv" style="margin-top:16px">Sem formulário, sem e-mail, sem enrolação. Você responde e a conversa já começa no WhatsApp.</p>
+    </div>
+    <div class="qbox rv" id="qbox">
+      <div class="qprog" id="qprog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div id="qpasso">
+        <h3 class="qpergunta" id="qtitulo"></h3>
+        <div class="qops" id="qops"></div>
+        <button type="button" class="qvoltar" id="qvoltar" style="visibility:hidden">Voltar</button>
+      </div>
+      <div class="qfinal" id="qfinal">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3 class="qpergunta" style="min-height:0">Pronto. Seu diagnóstico está montado.</h3>
+        <div class="qresumo" id="qresumo"></div>
+        <a class="btn btn-wa" id="qzap" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" style="width:20px;height:20px;fill:#04210F"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0z"/></svg>
+          Receber no WhatsApp
+        </a>
+        <button type="button" class="qvoltar" id="qrefazer">Refazer as respostas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOBRA 6: FAQ ============ -->
+  <section class="faq">
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow rv">Dúvidas frequentes</span>
+      <h2 class="h2 rv">O que todo mundo pergunta<br/>antes de fechar</h2>
+    </div>
+    <div class="wrap faq-lista">
+      <details class="rv">
+        <summary>Quanto custa um site?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Depende do que o seu negócio precisa: uma landing page é um investimento, um site completo com loja é outro. Por isso o primeiro passo é o diagnóstico gratuito. Você me conta o cenário, eu te digo o que faz sentido e o valor exato, sem compromisso.</p>
+      </details>
+      <details class="rv">
+        <summary>Em quanto tempo fica pronto?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Landing page: de 7 a 14 dias. Site completo: de 2 a 4 semanas. O prazo fecha junto com a proposta e eu cumpro, porque o processo é direto comigo, sem fila de agência.</p>
+      </details>
+      <details class="rv">
+        <summary>O que está incluso no projeto?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Estratégia, texto persuasivo, design 100% personalizado, programação, SEO técnico, integração com WhatsApp e métricas, domínio e hospedagem configurados e nota 95+ de velocidade no Google. Você recebe o site no ar, pronto para receber cliente.</p>
+      </details>
+      <details class="rv">
+        <summary>Você usa template pronto?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Não. Template pronto é a parte de cima do iceberg: parece resolvido, mas ignora tudo que faz um site converter. Cada projeto aqui nasce do zero, desenhado para o seu cliente e para o seu funil.</p>
+      </details>
+      <details class="rv">
+        <summary>Preciso já ter logo e identidade visual?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Não precisa. Se você já tem, eu aproveito e elevo o padrão. Se não tem, o essencial da identidade nasce junto com o projeto para o site não sair genérico.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CTA final ============ -->
+  <section class="final">
+    <div class="glow" style="width:520px;height:520px;background:rgba(59,108,255,.18);bottom:-220px;left:50%;transform:translateX(-50%)"></div>
+    <div class="wrap" style="position:relative;z-index:2">
+      <h2 class="h2 rv">Seu concorrente já está online.</h2>
+      <p class="rv">Cada dia sem um site que converte é cliente indo para o outro lado. O diagnóstico é gratuito e a conversa começa agora.</p>
+      <div class="rv" style="margin-top:32px">
+        <a class="btn btn-p" style="padding:18px 38px;font-size:16.5px" href="#quiz">Começar meu diagnóstico</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <a class="marca" href="https://is7mkt.com.br" target="_blank" rel="noopener" aria-label="IS7 Marketing Digital">
+      <span class="simbolo" style="width:20px;height:25px"></span>
+      <span><b style="font-size:13.5px">IS7 Marketing Digital</b></span>
+    </a>
+    <p><a href="tel:+5541987430349">(41) 98743-0349</a> · <a href="mailto:guilherme@is7mkt.com.br">guilherme@is7mkt.com.br</a></p>
+    <p>© 2026 IS7 · Curitiba, PR</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5541987430349?text=Ol%C3%A1%20Guilherme!%20Quero%20um%20site%20que%20venda." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 32 32" style="width:28px;height:28px;fill:#04210F"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.1-1.932 2.014-3.168 2.282-.846.18-1.95.324-5.668-1.218-4.76-1.972-7.822-6.8-8.06-7.116-.228-.316-1.916-2.554-1.916-4.872 0-2.318 1.214-3.456 1.644-3.928.39-.428 1.022-.624 1.63-.624.196 0 .372.01.53.018.468.02.702.048 1.012.784.386.918 1.326 3.236 1.442 3.472.118.236.236.55.078.866-.148.326-.278.53-.514.808-.236.278-.458.492-.694.792-.216.26-.46.538-.196.996.264.45 1.174 1.936 2.522 3.136 1.732 1.54 3.192 2.02 3.642 2.236.35.168.766.128 1.04-.168.348-.382.78-.998 1.218-1.606.314-.434.708-.49 1.098-.332.396.148 2.508 1.182 2.938 1.398.43.216.716.324.822.504.104.18.104 1.042-.286 2.142z"/></svg>
+</a>
+
+<script src="site_v2/consent.js"></script>
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  document.body.classList.add("js");
+
+  /* foto do Guilherme: enquanto o arquivo nao existir, mostra o slot.
+     O onerror inline nao serve aqui: com loading=lazy o erro so acontece
+     quando a imagem entra na tela, entao o listener cobre o erro tardio e o
+     caso de a pagina abrir ja com a imagem quebrada em cache. */
+  var fimg = document.getElementById("foto-guilherme");
+  if (fimg) {
+    var mostraSlot = function(){
+      if (!fimg.parentNode) return;
+      fimg.remove();
+      document.getElementById("foto-slot").style.display = "flex";
+    };
+    fimg.addEventListener("error", mostraSlot);
+    if (fimg.complete && fimg.naturalWidth === 0) mostraSlot();
+  }
+
+  /* parallax do iceberg: sobe devagar enquanto a pagina rola, como no codigo
+     original (fator menor: -0.3 descolava a linha d'agua da foto da linha
+     luminosa da pagina rapido demais) */
+  var semMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var icePar = document.getElementById("ice-parallax");
+  if (icePar && !semMov) {
+    var parTick = false;
+    window.addEventListener("scroll", function(){
+      if (parTick) return;
+      parTick = true;
+      requestAnimationFrame(function(){
+        icePar.style.transform = "translateY(" + (window.scrollY * -0.06) + "px)";
+        parTick = false;
+      });
+    }, { passive:true });
+  }
+
+  /* luz que acompanha o mouse sobre a parte submersa (mantida da versao
+     anterior a pedido do Guilherme) */
+  var luzSec = document.querySelector(".submerso"), luz = document.getElementById("ice-luz");
+  if (luzSec && luz && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    luzSec.addEventListener("mousemove", function(ev){
+      var r = luzSec.getBoundingClientRect();
+      luz.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
+      luz.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+    });
+  }
+
+  /* header ganha fundo ao rolar */
+  var hdr = document.getElementById("hdr");
+  var aoRolar = function(){ hdr.classList.toggle("scrolled", window.scrollY > 14); };
+  aoRolar(); window.addEventListener("scroll", aoRolar, { passive:true });
+
+  /* reveal */
+  var rvs = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin:"0px 0px -8% 0px" });
+    rvs.forEach(function(el,i){ el.style.transitionDelay = (i%4)*60+"ms"; io.observe(el); });
+  } else { rvs.forEach(function(el){ el.classList.add("in"); }); }
+
+  /* pilha do portfolio: cada card encolhe levemente conforme o proximo cobre.
+     E o efeito "vai passando enquanto rola" da referencia, feito com sticky
+     + um scale por scroll. So transform: nada de layout, nada de jank. */
+  var cards = [].slice.call(document.querySelectorAll(".pcard"));
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (cards.length && !semMovimento) {
+    var atualiza = function(){
+      cards.forEach(function(c,i){
+        if (i === cards.length-1) return;
+        var r = c.getBoundingClientRect();
+        // quanto o card ja "parou" no topo (sticky) enquanto o resto rola
+        var preso = Math.min(Math.max((110 - r.top) / 320, 0), 1);
+        c.style.transform = "scale(" + (1 - preso*.05) + ") translateY(" + (preso*-8) + "px)";
+        c.style.filter = "brightness(" + (1 - preso*.25) + ")";
+      });
+      ticking = false;
+    };
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if (!ticking) { ticking = true; requestAnimationFrame(atualiza); }
+    }, { passive:true });
+  }
+
+  /* tilt 3D nos cards do portfolio (so desktop com mouse) */
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !semMovimento) {
+    cards.forEach(function(c){
+      c.addEventListener("mousemove", function(ev){
+        var r = c.getBoundingClientRect();
+        var x = (ev.clientX - r.left)/r.width - .5, y = (ev.clientY - r.top)/r.height - .5;
+        c.style.transition = "transform .1s";
+        c.style.transform = "perspective(900px) rotateY(" + (x*4) + "deg) rotateX(" + (-y*3) + "deg)";
+      });
+      c.addEventListener("mouseleave", function(){
+        c.style.transition = "transform .4s";
+        c.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------- quiz ---------- */
+  var PERGUNTAS = [
+    { t:"O que você precisa hoje?", ops:[
+      "Um site do zero, ainda não tenho",
+      "Refazer meu site atual",
+      "Uma landing page para anúncios",
+      "Ainda não sei, quero orientação" ] },
+    { t:"Como está sua presença online agora?", ops:[
+      "Só Instagram",
+      "Tenho site, mas não gera contato",
+      "Tenho site e tráfego pago rodando",
+      "Praticamente nada" ] },
+    { t:"Qual é o objetivo principal?", ops:[
+      "Receber contatos no WhatsApp",
+      "Vender produto online",
+      "Passar autoridade e profissionalismo",
+      "Ser encontrado no Google" ] },
+    { t:"Para quando você precisa?", ops:[
+      "Para ontem, é urgente",
+      "Nas próximas semanas",
+      "Estou pesquisando ainda" ] }
+  ];
+  var respostas = [], passo = 0;
+  var qtitulo = document.getElementById("qtitulo"), qops = document.getElementById("qops"),
+      qprog = document.getElementById("qprog"), qvoltar = document.getElementById("qvoltar"),
+      qpasso = document.getElementById("qpasso"), qfinal = document.getElementById("qfinal"),
+      qresumo = document.getElementById("qresumo"), qzap = document.getElementById("qzap");
+
+  function desenha(){
+    var p = PERGUNTAS[passo];
+    qtitulo.textContent = p.t;
+    qops.innerHTML = "";
+    p.ops.forEach(function(op){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "qop";
+      b.innerHTML = "<i></i>" + op;
+      b.addEventListener("click", function(){ escolhe(op); });
+      qops.appendChild(b);
+    });
+    [].forEach.call(qprog.children, function(i,ix){ i.classList.toggle("on", ix <= passo); });
+    qvoltar.style.visibility = passo > 0 ? "visible" : "hidden";
+  }
+  function escolhe(op){
+    respostas[passo] = op;
+    if (passo < PERGUNTAS.length-1) { passo++; desenha(); }
+    else { fim(); }
+  }
+  function fim(){
+    qpasso.style.display = "none";
+    qfinal.classList.add("on");
+    qresumo.innerHTML = respostas.map(function(r,i){
+      return "<b>" + (i+1) + ".</b> " + r;
+    }).join("<br/>");
+    var msg = "Olá Guilherme! Fiz o diagnóstico no seu site:\n"
+      + "\nPreciso: " + respostas[0]
+      + "\nHoje tenho: " + respostas[1]
+      + "\nObjetivo: " + respostas[2]
+      + "\nPrazo: " + respostas[3]
+      + "\n\nPode me passar o diagnóstico?";
+    qzap.href = "https://wa.me/5541987430349?text=" + encodeURIComponent(msg);
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", { method: "quiz_criar_site" });
+    }
+  }
+  qvoltar.addEventListener("click", function(){ if(passo>0){ passo--; desenha(); } });
+  document.getElementById("qrefazer").addEventListener("click", function(){
+    respostas = []; passo = 0;
+    qfinal.classList.remove("on"); qpasso.style.display = "";
+    desenha();
+  });
+  desenha();
+})();
+</script>
+</body>
+</html>

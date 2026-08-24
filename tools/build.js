@@ -33,6 +33,18 @@ if (fs.existsSync(path.join(SRC, "portfolio.html"))) {
 if (fs.existsSync(path.join(SRC, "google-meu-negocio.html"))) {
   PAGES.push({ in: "google-meu-negocio.html", out: "google-meu-negocio.html" });
 }
+// /links — o "link na bio" do Instagram. Fica em src/ (e nao no COPY junto com
+// as estaticas da raiz) so pra ganhar o consent.js inlinado: assim ela mede no
+// GA4 respeitando o mesmo banner do resto do site. Nao usa JSX nem site.css.
+if (fs.existsSync(path.join(SRC, "links.html"))) {
+  PAGES.push({ in: "links.html", out: "links.html" });
+}
+// /criar-site — LP de venda de site (conceito iceberg), candidata a link da
+// bio. MODELO em avaliacao: noindex, fora do sitemap. Estatica como a /links,
+// entra no build so pra ganhar o consent.js inlinado.
+if (fs.existsSync(path.join(SRC, "criar-site.html"))) {
+  PAGES.push({ in: "criar-site.html", out: "criar-site.html" });
+}
 // Paginas de nicho: privadas (noindex, fora do menu e do sitemap), enviadas
 // por link direto pro prospect do segmento. Basta criar src/<nicho>.html
 // usando NichoPage.jsx que ela entra no build sozinha.

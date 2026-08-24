@@ -1,35 +1,49 @@
 const { Icon, Eyebrow, Reveal, wa } = window.IS7v2;
 
-const CLIENTS = [
-  "Curadoria by Nanda", "MK Vinhos", "Degustare Food Truck",
-  "Tribbo Street", "Nutri Rafaela", "Barbearia Velozo",
-  "Luã Advogado", "Angelo Car", "Soft FAFA",
-  "Estética Davi", "Kaue Personal", "Chaveiro Marcos",
+// A faixa mostra SEGMENTO, nao nome de cliente. Dois motivos:
+// 1) e a mesma regra que vale no portfolio de Google Meu Negocio e nas paginas
+//    de nicho — o prospect reconhece o proprio ramo, e nenhum cliente aparece
+//    numa vitrine sem ter combinado isso;
+// 2) a lista antiga era de nomes e trazia Angelo Car e Degustare, que o
+//    Guilherme pediu pra tirar, mais Barbearia Velozo e Lua, cujos sites sairam
+//    do ar. Ela nunca chegou a aparecer no site (a secao estava importada e
+//    nao renderizada), entao o erro nunca foi ao ar — mas ia, na hora de ligar.
+// Cada item aqui corresponde a projeto entregue e conferido em cases.js.
+const NICHOS = [
+  "Guincho 24h", "Chaveiro 24h", "Odontologia", "Estética automotiva",
+  "Nutrição", "Food truck", "Tatuagem", "Vinhos & adega",
+  "Moda feminina", "Manutenção predial", "Esmalteria", "Loja virtual",
 ];
 
-const ClientDot = ({ name }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
-    <span style={{ width: 36, height: 36, borderRadius: 10, background: "var(--grad)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--serif)", fontWeight: 800, fontSize: 14, color: "#fff" }}>
-      {name.charAt(0)}
-    </span>
-    <span style={{ fontFamily: "var(--serif)", fontWeight: 700, fontSize: 16, whiteSpace: "nowrap", color: "var(--fg)" }}>{name}</span>
+const NichoItem = ({ nome }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
+    <span style={{ width: 7, height: 7, borderRadius: 9999, background: "var(--grad)", flexShrink: 0 }} />
+    <span style={{ fontFamily: "var(--serif)", fontWeight: 700, fontSize: 15.5, whiteSpace: "nowrap", color: "var(--fg)" }}>{nome}</span>
   </div>
 );
 
 const Sep = () => (
-  <span style={{ width: 6, height: 6, borderRadius: 9999, background: "var(--accent)", opacity: .5, flexShrink: 0 }} />
+  <span style={{ width: 5, height: 5, borderRadius: 9999, background: "var(--accent)", opacity: .38, flexShrink: 0 }} />
 );
 
 const ClientsStrip = () => (
-  <section style={{ background: "var(--bg-2)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)", padding: "22px 0", overflow: "hidden" }}>
+  <section style={{ background: "var(--bg-2)", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)", padding: "22px 0", overflow: "hidden", position: "relative", zIndex: 2 }}>
     <div style={{ textAlign: "center", marginBottom: 14 }}>
-      <span style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--fg-dim)" }}>Empresas que confiam na IS7</span>
+      <span style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--fg-dim)" }}>Segmentos que a IS7 já atendeu</span>
     </div>
+    {/* a lista vai duplicada porque o marquee anda ate -50% e volta pro inicio:
+        e a segunda copia que faz a emenda passar despercebida. aria-hidden na
+        copia pra o leitor de tela nao ler os nichos duas vezes. */}
     <div className="marquee-mask">
       <div className="marquee">
-        {[...CLIENTS, ...CLIENTS].map((n, i) => (
-          <React.Fragment key={i}><ClientDot name={n} /><Sep /></React.Fragment>
+        {NICHOS.map((n, i) => (
+          <React.Fragment key={"a" + i}><NichoItem nome={n} /><Sep /></React.Fragment>
         ))}
+        <span aria-hidden="true" style={{ display: "contents" }}>
+          {NICHOS.map((n, i) => (
+            <React.Fragment key={"b" + i}><NichoItem nome={n} /><Sep /></React.Fragment>
+          ))}
+        </span>
       </div>
     </div>
   </section>

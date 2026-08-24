@@ -36,7 +36,9 @@ const SERVICES = [
 const ServiceCard = ({ s, i }) => (
   <Reveal delay={(i % 2) * 90} className="card card-hover" style={{ padding: 30, display: "flex", flexDirection: "column", gap: 16, position: "relative", overflow: "hidden" }}>
     <span style={{ position: "absolute", top: 18, right: 22, fontFamily: "var(--mono)", fontSize: 13, color: "var(--fg-dim)", letterSpacing: ".1em" }}>{s.n}</span>
-    <span className="chip"><Icon name={s.icon} size={24} color="var(--accent-bright)" strokeWidth={1.9} /></span>
+    <span className="chip chip-float" style={{ animationDelay: `${(i % 3) * 0.7}s` }}>
+      <Icon name={s.icon} size={24} color="var(--accent-bright)" strokeWidth={1.9} />
+    </span>
     <h3 className="h3" style={{ fontWeight: 800 }}>{s.title}</h3>
     <p style={{ margin: 0, fontSize: 14.5, color: "var(--fg-muted)", lineHeight: 1.6 }}>{s.desc}</p>
     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 2 }}>

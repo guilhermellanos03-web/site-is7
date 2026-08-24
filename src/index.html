@@ -175,6 +175,9 @@
           <main>
             <Hero variant={t.hero} />
             <Stats />
+            {/* estava importada e nunca renderizada — a faixa de segmentos
+                existia no codigo e jamais apareceu no site */}
+            <ClientsStrip />
             <Services />
             <BeforeAfter />
             <Deliverables />
@@ -186,6 +189,11 @@
             <Contact />
           </main>
           <Footer />
+          {/* grao de filme: overlay fixo, so textura. Fora do <main> porque
+              nao e conteudo — e aria-hidden pra nao virar ruido em leitor de
+              tela. Nao entra no calculo de layout (position:fixed), entao
+              nao mexe no CLS. */}
+          <div className="grao" aria-hidden="true" />
           <WhatsAppFab />
           {/* <ChatBot /> — desativado por ora, ver comentario no <head> */}
 
