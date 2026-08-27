@@ -1,0 +1,31 @@
+---
+description: Regras do projeto IS7 — valem para qualquer agente de IA trabalhando nesta pasta
+alwaysApply: true
+---
+
+# Regras do projeto IS7 (is7mkt.com.br)
+
+## A REGRA MAIS IMPORTANTE
+- `git push` em `master` PUBLICA DIRETO EM PRODUÇÃO (Vercel → is7mkt.com.br e proposta.is7mkt.com.br).
+- NUNCA fazer push sem o Guilherme autorizar explicitamente naquela conversa.
+- NUNCA usar `git add -A` ou `git add .`: sempre stagear arquivo por arquivo. Este repo quase sempre tem trabalho em avaliação local junto com o ajuste da vez — um add amplo já publicou coisa sem querer.
+- Fluxo padrão: alterar local → Guilherme valida no navegador → só então commit/push.
+
+## Marca e copy
+- Paleta é AZUL. Roxo saiu do site e NÃO VOLTA. Tokens: --accent:#3B6CFF, --accent-2:#2F4FD8, --accent-bright:#5B8CFF, fundo #070A14, degradê 118deg #2F4FD8→#3B6CFF→#4A7BFF.
+- PROIBIDO em copy: prometer "topo do Google" ou posição de ranking; números de resultado inventados; emoji; travessão (—) na LP /criar-site.
+- Avaliações no Google: são 28 (não arredondar).
+- Telefone único: (41) 98743-0349. E-mail único: guilherme@is7mkt.com.br.
+- Nota de velocidade citada no site: "95+".
+
+## Build e estrutura
+- Build: `npm run build` (tools/build.js + prerender Puppeteer). Snapshots commitados em prerendered/ são aplicados na Vercel.
+- Páginas React ficam em src/; páginas estáticas puras (links, criar-site) também em src/ só pra ganhar o consent.js inlinado.
+- consent.js: GA4 (G-HMCYNX4DFH) em Consent Mode v2; Clarity (y7ldnqbn3d) e Meta Pixel SÓ carregam após aceite do banner LGPD. Não colar tags direto no <head>.
+- Existem DUAS cópias de site_v2/ (raiz = legado usado pelas propostas; src/ = site novo). Mudança em e-mail/telefone/logo precisa ir nas duas.
+- Páginas privadas (noindex, fora do menu e sitemap): /saude, /links, /criar-site, /modelo-home.
+- Domínio raiz redireciona pra www: conferir produção sempre com `curl -sL`.
+
+## Portfólio
+- NUNCA incluir: Angelo Car, Degustare, e sites fora do ar (Barbearia Velozo, Luã de Assis).
+- Prints de GMN: título só com o NICHO, nunca nome do cliente. Cliente sem domínio próprio: card mostra o nome da empresa, não link vercel.app.
