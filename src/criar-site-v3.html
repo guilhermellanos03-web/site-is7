@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Guilherme Llanos | Sites que vendem</title>
+<meta name="description" content="Sites e landing pages 100% personalizados, feitos para converter no WhatsApp. Por Guilherme Llanos, especialista em sites. Curitiba e todo o Brasil."/>
+
+<!-- VERSAO EXPERIMENTAL 3, terceira encarnacao (28/08/2026): dark por padrao
+     com alternador pro claro, na ESTRUTURA do template Portfolio-white-theme
+     (Unifex) que o Guilherme mandou, mas 100% codigo proprio. A tentativa de
+     usar o codigo do tema foi descartada a pedido dele: hover de portfolio
+     com glitch no mouse, formulario brigando com o ScrollSmoother, ~1MB de
+     JS, copy generica e licenca indefinida. Acento unico: azul IS7 (sem o
+     verde-limao e o laranja do tema). Se nao aprovar: apagar este arquivo e
+     o bloco no tools/build.js. -->
+<meta name="robots" content="noindex,nofollow"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Guilherme Llanos | Sites que vendem"/>
+<meta property="og:description" content="Não apenas bonito, mas construído para converter."/>
+<meta property="og:image" content="https://is7mkt.com.br/assets/is7-og.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="theme-color" content="#0A0A0A"/>
+<link rel="icon" href="/assets/is7-simbolo.webp" type="image/webp"/>
+
+<!-- tema salvo aplica ANTES do primeiro paint (sem flash) -->
+<script>(function(){try{if(localStorage.getItem("tema-lp")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"/></noscript>
+
+<style>
+/* Fallback com metrica casada (zera o pulo quando a web font chega) */
+@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.12%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
+
+/* =========================================================================
+   TEMA: dark por padrao (pedido do Guilherme), claro pelo alternador do
+   header. Acento UNICO: azul IS7. Sem verde-limao, sem laranja, sem roxo.
+   As secoes .escura sao pretas fixas nos dois temas (heranca do template,
+   que alternava claro e preto).
+   ========================================================================= */
+:root{
+  --fundo:#0A0A0A;
+  --fundo-2:#0F0F0F;
+  --papel:#151515;
+  --papel-2:#1B1B1B;
+  --tinta:#FAFAFA;
+  --cinza:#9A9A9A;
+  --cinza-2:#6A6A6A;
+  --linha:rgba(255,255,255,.09);
+  --linha-2:rgba(255,255,255,.18);
+  --azul:#3B6CFF;
+  --azul-claro:#5B8CFF;
+  --sombra:0 18px 50px -20px rgba(0,0,0,.75);
+  /* UMA familia so, a pedido do Guilherme: Inter em todos os pesos.
+     A hierarquia vem do peso e do tamanho, nao de trocar de fonte. */
+  --sans:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="light"]{
+  --fundo:#F4F4F2;
+  --fundo-2:#ECECEA;
+  --papel:#FFFFFF;
+  --papel-2:#F7F7F5;
+  --tinta:#0A0A0A;
+  --cinza:#6E6E6E;
+  --cinza-2:#9A9A9A;
+  --linha:rgba(10,10,10,.09);
+  --linha-2:rgba(10,10,10,.18);
+  --sombra:0 12px 36px -14px rgba(10,10,10,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .35s var(--ease),color .35s var(--ease)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* ---------- tipografia ---------- */
+.rotulo{font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cinza-2)}
+.disp{font-weight:800;letter-spacing:-.03em;line-height:1}
+h1,h2,h3{margin:0}
+h2{font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.lead{font-size:clamp(15px,1.15vw,17px);color:var(--cinza);line-height:1.7;max-width:490px}
+
+/* ---------- revelacao ao rolar ---------- */
+.rv{opacity:0;transform:translateY(22px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms)}
+.rv.in{opacity:1;transform:none}
+.linha-mask{display:block;overflow:hidden}
+.linha-mask>span{display:block;transform:translateY(105%);
+  transition:transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.in .linha-mask>span,.linha-mask.in>span{transform:none}
+
+/* ---------- header (rola junto com a pagina, sem fixar: pedido do
+   Guilherme pra pagina fluir) ---------- */
+.hdr{position:absolute;top:0;left:0;right:0;z-index:60}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:84px}
+/* logo em duas linhas (Guilherme em cima, Llanos embaixo), pedido dele */
+.marca{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;
+  background:var(--papel);border:1px solid var(--linha);border-radius:12px;
+  padding:10px 16px;font-size:12px;line-height:1;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:700;box-shadow:var(--sombra)}
+.marca i{color:var(--azul);font-style:normal}
+.nav{display:flex;gap:28px}
+.nav a{font-size:13.5px;font-weight:500;color:var(--cinza);transition:color .3s;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;
+  background:var(--tinta);transition:right .35s var(--ease)}
+.nav a:hover{color:var(--tinta)}
+.nav a:hover::after{right:0}
+.hdr-acoes{display:flex;align-items:center;gap:10px}
+/* alternador dark / claro */
+.tema-btn{width:46px;height:46px;border-radius:12px;border:1px solid var(--linha);
+  background:var(--papel);cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;transition:border-color .3s,transform .25s var(--ease)}
+.tema-btn:hover{border-color:var(--linha-2);transform:translateY(-2px)}
+.tema-btn svg{width:18px;height:18px;stroke:var(--tinta);fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.tema-btn .lua{display:none}
+[data-theme="light"] .tema-btn .sol{display:none}
+[data-theme="light"] .tema-btn .lua{display:block}
+
+/* ---------- 1. HERO: texto a esquerda, card com a foto a direita
+   (referencia bernardowainer.com.br que o Guilherme mandou) ---------- */
+.hero{position:relative;padding:150px 0 60px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(36px,5vw,72px);align-items:center}
+.hero-headline{margin:clamp(18px,2.6vw,30px) 0 0;
+  font-size:clamp(38px,4.8vw,66px);font-weight:800;letter-spacing:-.035em;line-height:1.04}
+.hero-headline .azul{color:var(--azul)}
+.hero-headline .italico{font-style:italic}
+.hero-bg{display:none}
+.hero .lead{margin:26px 0 0}
+.hero-ctas{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:34px}
+/* prova social do hero: miniaturas circulares de projetos reais + numero real */
+.hero-prova{display:flex;align-items:center;gap:14px;margin-top:26px}
+.hp-fotos{display:flex}
+.hp-fotos i{width:40px;height:40px;border-radius:50%;border:2px solid var(--fundo);
+  background-size:cover;background-position:top center;margin-left:-11px;
+  box-shadow:var(--sombra)}
+.hp-fotos i:first-child{margin-left:0}
+.hp-txt{font-size:13.5px;color:var(--cinza);line-height:1.5}
+.hp-txt b{color:var(--tinta);font-weight:600}
+/* dado real com fonte citada */
+.dado-sec{padding:120px 0 30px}
+.dado-frase{margin:18px 0 0;font-size:clamp(30px,4.4vw,62px);font-weight:800;
+  letter-spacing:-.035em;line-height:1.06;max-width:1020px}
+.dado-frase b{color:var(--azul)}
+.btn-orc{display:inline-flex;align-items:center;gap:11px;background:var(--tinta);color:var(--fundo);
+  border-radius:12px;padding:16px 26px;font-size:15px;font-weight:600;
+  transition:transform .25s var(--ease),background .3s,color .3s}
+.btn-orc:hover{transform:translateY(-2px);background:var(--azul);color:#fff}
+.btn-orc svg{width:17px;height:17px;fill:currentColor}
+.hero-ctas .nota{font-size:13.5px;color:var(--cinza-2)}
+/* o card da foto: escuro nos dois temas (como o card preto da referencia),
+   a foto preenche e o vinhete interno funde o fundo dela com o card, sem
+   moldura nem "borda preta" — a foto faz parte do card */
+.hero-card{position:relative;border-radius:26px;overflow:hidden;background:#0C0C0C;
+  aspect-ratio:4/4.7;box-shadow:var(--sombra)}
+[data-theme="light"] .hero-card{box-shadow:0 30px 70px -28px rgba(10,10,10,.35)}
+.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:top center;filter:saturate(.95)}
+.hero-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 105% at 50% 30%,transparent 44%,rgba(12,12,12,.62) 74%,#0C0C0C 96%),
+    linear-gradient(to top,rgba(12,12,12,.88) 0%,transparent 34%)}
+.hero-card-rodape{position:absolute;left:24px;right:24px;bottom:20px;z-index:2}
+.hero-card-rodape b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#FAFAFA}
+.hero-card-rodape span{font-size:13px;color:rgba(250,250,250,.6)}
+/* so o desenho de um mouse em traco fino convidando a rolar (sem texto) */
+.hero-mouse{display:flex;justify-content:center;margin-top:clamp(40px,5vw,64px)}
+.hero-mouse svg{width:27px;height:42px;stroke:var(--cinza-2);fill:none;
+  stroke-width:1.3;stroke-linecap:round}
+@keyframes rolinha{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.js .hero-mouse .roda{animation:rolinha 2.2s var(--ease) infinite}
+
+/* ---------- 2. AVALIACOES: prints do WhatsApp em carrossel suave ----------
+   Os cards abaixo sao MOLDURAS em formato de conversa aguardando os prints
+   REAIS que o Guilherme vai mandar (regra da casa: nenhum depoimento
+   inventado). Quando os prints chegarem, cada .avz-card vira uma <img>. */
+.avaliacoes{padding:110px 0}
+.avz-topo{text-align:center}
+.avz-topo h2{margin:16px 0 0}
+/* o carrossel anda sozinho devagar E a pessoa pode arrastar/rolar pro lado
+   pra ver mais (pedido do Guilherme); a interacao pausa o passeio por uns
+   segundos e ele retoma */
+.avz-faixa{overflow-x:auto;margin-top:46px;cursor:grab;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.avz-faixa::-webkit-scrollbar{display:none}
+.avz-faixa.arrastando{cursor:grabbing}
+.avz-trilho{display:flex;gap:20px;width:max-content}
+/* sem isso, arrastar comecando sobre um print dispara o drag nativo da
+   imagem e o carrossel para no segundo pixel */
+.avz-faixa img{-webkit-user-drag:none;user-select:none}
+.avz-card{width:clamp(250px,24vw,320px);flex-shrink:0;border-radius:18px;overflow:hidden;
+  border:1px solid var(--linha);background:var(--papel);box-shadow:var(--sombra)}
+.avz-chat{padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px;min-height:300px}
+.avz-cab{display:flex;align-items:center;gap:10px;padding:0 2px 10px;border-bottom:1px solid var(--linha)}
+.avz-cab i{width:34px;height:34px;border-radius:50%;background:var(--linha-2);flex-shrink:0}
+.avz-cab s{display:block;height:9px;border-radius:5px;background:var(--linha-2);text-decoration:none}
+.avz-cab s:first-child{width:96px;margin-bottom:6px}
+.avz-cab s:last-child{width:58px;opacity:.55}
+/* largura definida (nao shrink-to-fit): sem isso o balao colapsa junto
+   com as barras percentuais de dentro */
+.avz-balao{width:80%;border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:7px}
+.avz-balao s{display:block;height:8px;border-radius:4px;background:var(--tinta);text-decoration:none;opacity:.22}
+.avz-balao.recebe{align-self:flex-start;background:var(--papel-2);
+  border:1px solid var(--linha);border-bottom-left-radius:4px}
+.avz-balao.envia{align-self:flex-end;width:66%;background:rgba(59,108,255,.2);
+  border:1px solid rgba(59,108,255,.28);border-bottom-right-radius:4px}
+.avz-nota{margin-top:auto;padding-top:10px;text-align:center;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;color:var(--cinza-2)}
+/* cards REAIS: print da conversa + rodape com o primeiro nome (os recortes
+   ja excluem numero de telefone e barra do celular, por LGPD) */
+.avz-trilho{align-items:center}
+.avz-card.avz-real img{width:100%;height:auto;display:block}
+.avz-rodape{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px}
+.avz-rodape b{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.avz-rodape span{font-size:10.5px;color:var(--cinza-2);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.avz-cab-real{display:flex;align-items:center;gap:10px;padding:0 2px 10px;border-bottom:1px solid var(--linha)}
+.avz-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:50%;background:rgba(59,108,255,.18);color:var(--azul-claro);
+  font-weight:700;font-size:15px;flex-shrink:0;font-style:normal}
+.avz-cab-real b{display:block;font-size:14px;line-height:1.2}
+.avz-cab-real span{display:block;font-size:11.5px;color:var(--cinza-2)}
+/* balao de MENSAGEM DE VOZ: toca o audio real do cliente no clique
+   (formato leve; melhor que video de gravacao de tela) */
+.avz-balao.voz{flex-direction:row;align-items:center;gap:10px;width:88%}
+.voz-play{width:34px;height:34px;border-radius:50%;border:0;background:var(--azul);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .25s var(--ease),opacity .3s}
+.voz-play:hover{transform:scale(1.08)}
+.voz-play svg{width:13px;height:13px;fill:#fff}
+.voz-play .icone-pausa{display:none}
+.voz-play.tocando .icone-play{display:none}
+.voz-play.tocando .icone-pausa{display:block}
+.voz-play:disabled{background:var(--linha-2);cursor:default;opacity:.7}
+.voz-onda{display:flex;align-items:center;gap:2.5px;flex:1;height:26px}
+.voz-onda i{flex:1;border-radius:2px;background:var(--tinta);opacity:.25;
+  transition:opacity .2s,background .2s}
+.voz-onda i.ativa{opacity:.9;background:var(--azul-claro)}
+.voz-tempo{font-size:11px;color:var(--cinza);flex-shrink:0;font-variant-numeric:tabular-nums}
+
+/* ---------- faixa de pills (beneficios, como na referencia), suave ---------- */
+.escura{background:#060606;color:#FAFAFA;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.pills{overflow:hidden;padding:30px 0;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.pills-trilho{display:flex;gap:14px;width:max-content;will-change:transform;padding-right:14px}
+.pill{background:var(--papel);border:1px solid var(--linha);border-radius:9999px;
+  padding:13px 24px;font-size:14.5px;font-weight:500;color:var(--cinza);white-space:nowrap}
+@keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes desliza-volta{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.js .pills-trilho{animation:desliza 46s linear infinite}
+.pills:hover .pills-trilho{animation-play-state:paused}
+
+/* ---------- 3. SERVICOS: lista gigante sobre preto ---------- */
+.servicos-sec{padding:100px 0 110px;border:0}
+.servicos-sec .rotulo{color:rgba(250,250,250,.4)}
+.servico{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:26px;align-items:center;
+  padding:42px 10px;border-bottom:1px solid rgba(255,255,255,.1);position:relative;
+  transition:padding-left .4s var(--ease)}
+.servico:first-of-type{border-top:1px solid rgba(255,255,255,.1);margin-top:44px}
+.servico:hover{padding-left:26px}
+.servico .num{font-size:14px;font-weight:600;letter-spacing:.06em;color:rgba(250,250,250,.4);transition:color .35s}
+.servico:hover .num{color:var(--azul-claro)}
+.servico .nome{font-weight:800;letter-spacing:-.03em;font-size:clamp(24px,3.2vw,44px);
+  line-height:1.05;color:rgba(250,250,250,.88);transition:color .35s var(--ease)}
+.servico:hover .nome{color:#fff}
+.servico .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.servico .tags span{font-size:12px;color:rgba(250,250,250,.55);border:1px solid rgba(255,255,255,.14);
+  border-radius:9999px;padding:6px 13px;display:inline-flex;align-items:center;gap:7px}
+.servico .tags span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--azul)}
+.servico .seta{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .35s,border-color .35s,transform .35s var(--ease)}
+.servico .seta svg{width:17px;height:17px;stroke:#FAFAFA;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.servico:hover .seta{background:var(--azul);border-color:var(--azul);transform:rotate(45deg)}
+
+/* ---------- 4. SEO / AEO / GEO (fecha o bloco preto) ---------- */
+.busca-sec{padding:0 0 110px;border:0}
+.busca-sec h2{color:#FAFAFA;margin:16px 0 0}
+.busca-sec .rotulo{color:rgba(250,250,250,.4)}
+.geo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.geo{background:#101010;border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  padding:30px 28px 32px;position:relative;overflow:hidden;
+  transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.geo:hover{border-color:rgba(255,255,255,.24);transform:translateY(-4px)}
+.geo-sigla{position:absolute;top:-10px;right:-4px;font-weight:800;letter-spacing:-.04em;
+  font-size:72px;color:rgba(255,255,255,.05);pointer-events:none;transition:color .4s var(--ease)}
+.geo:hover .geo-sigla{color:rgba(59,108,255,.22)}
+.geo h3{margin:44px 0 10px;color:#FAFAFA}
+.geo p{margin:0;font-size:14px;color:rgba(250,250,250,.55);line-height:1.65}
+
+/* ---------- 5. PROJETOS: duas fileiras deslizando em sentidos opostos
+   (referencia Bernardo), movimento lento e suave ---------- */
+.projetos-sec{padding:110px 0 110px;position:relative;overflow:hidden}
+.proj-topo{text-align:center}
+.galeria{display:flex;flex-direction:column;gap:22px;margin-top:46px}
+.gal-faixa{overflow:hidden}
+.gal-trilho{display:flex;gap:22px;width:max-content;will-change:transform}
+.js .gal-trilho.ida{animation:desliza 75s linear infinite}
+.js .gal-trilho.volta{animation:desliza-volta 75s linear infinite}
+.gal-faixa:hover .gal-trilho{animation-play-state:paused}
+.gal-card{width:clamp(300px,34vw,500px);flex-shrink:0;border-radius:18px;overflow:hidden;
+  border:1px solid var(--linha);background:var(--papel);box-shadow:var(--sombra)}
+.gal-card img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+.gal-corpo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding:14px 18px}
+.gal-corpo b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.gal-corpo span{font-size:12px;color:var(--cinza-2);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+
+/* ---------- 6. PROCESSO (lista limpa, sem os efeitos com bug do tema) ---------- */
+.proc-sec{padding:20px 0 120px}
+.proc-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;margin-top:0}
+.sec-topo h2{margin:16px 0 0}
+.sec-topo .lead{margin:20px 0 0}
+.passos{display:flex;flex-direction:column}
+.passo{display:grid;grid-template-columns:44px minmax(0,200px) 1fr;gap:20px;align-items:start;
+  padding:26px 0;border-top:1px solid var(--linha);transition:padding-left .4s var(--ease)}
+.passo:last-child{border-bottom:1px solid var(--linha)}
+.passo:hover{padding-left:10px}
+.passo i{font-size:11px;font-weight:600;font-style:normal;color:var(--cinza-2);
+  letter-spacing:.1em;padding-top:3px;transition:color .35s}
+.passo:hover i{color:var(--azul-claro)}
+.passo h3{font-size:17px}
+.passo p{margin:0;font-size:14px;color:var(--cinza);line-height:1.65}
+
+/* ---------- 7. SOBRE + DIPLOMA ---------- */
+.sobre-sec{padding:0 0 130px}
+.sobre-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.sobre-foto{position:relative;max-width:400px}
+.sobre-foto img{width:100%;height:auto;border-radius:18px;border:1px solid var(--linha);box-shadow:var(--sombra)}
+.selo-giro{position:absolute;right:-56px;bottom:-40px;width:164px;height:164px;
+  background:var(--papel);border:1px solid var(--linha);border-radius:50%;
+  box-shadow:var(--sombra);display:flex;align-items:center;justify-content:center}
+.selo-giro svg{position:absolute;inset:10px;animation:gira 22s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.selo-giro svg text{font-family:var(--sans);font-weight:600;font-size:10.2px;
+  letter-spacing:.22em;text-transform:uppercase;fill:var(--cinza)}
+.selo-giro b{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.selo-giro b em{font-style:normal;color:var(--azul)}
+.sobre-txt p.corpo{margin:18px 0 0;font-size:15.5px;color:var(--cinza);line-height:1.75}
+.sobre-txt p.corpo b{color:var(--tinta);font-weight:600}
+.sobre-nums{display:flex;gap:36px;flex-wrap:wrap;margin:26px 0 0;
+  padding-top:24px;border-top:1px solid var(--linha)}
+.sobre-nums div b{display:block;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.sobre-nums div span{font-size:12.5px;color:var(--cinza-2)}
+.docs{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+.cred{display:inline-flex;align-items:center;gap:14px;padding:14px 20px;
+  border:1px solid var(--linha);border-radius:12px;background:var(--papel);box-shadow:var(--sombra)}
+.cred svg{width:26px;height:26px;stroke:var(--azul);fill:none;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.cred b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.cred span{display:block;font-size:12.5px;color:var(--cinza)}
+/* miniatura do diploma: clique abre o lightbox */
+.dip{display:block;width:164px;border-radius:8px;overflow:hidden;background:var(--papel);
+  border:1px solid var(--linha);box-shadow:var(--sombra);transform:rotate(-2deg);cursor:pointer;
+  padding:0;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.dip:hover{transform:rotate(0deg) scale(1.06)}
+.dip img{width:100%;height:auto;display:block}
+/* lightbox do diploma */
+.dlg{border:0;padding:0;background:transparent;max-width:min(1080px,94vw);width:auto}
+.dlg::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(6px)}
+.dlg-caixa{background:var(--papel);border-radius:16px;overflow:hidden;
+  border:1px solid var(--linha-2);box-shadow:0 40px 120px -30px rgba(0,0,0,.8)}
+.dlg-caixa img{width:100%;height:auto;display:block}
+.dlg-rodape{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 20px}
+.dlg-rodape p{margin:0;font-size:13px;color:var(--cinza);line-height:1.5}
+.dlg-rodape p b{color:var(--tinta);display:block;font-size:14px}
+.dlg-fechar{flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--linha-2);
+  background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .3s,border-color .3s}
+.dlg-fechar:hover{background:var(--papel-2);border-color:var(--tinta)}
+.dlg-fechar svg{width:15px;height:15px;stroke:var(--tinta);fill:none;stroke-width:1.8;stroke-linecap:round}
+
+/* ---------- 8. CONTATO (preto) + QUIZ ---------- */
+.contato-sec{padding:110px 0 100px}
+.contato-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:60px;align-items:start}
+.contato-sec .rotulo{color:rgba(250,250,250,.4)}
+.contato-sec h2.disp{font-size:clamp(36px,4.8vw,68px);line-height:1.02;color:#FAFAFA;margin:18px 0 0}
+.contato-sec h2.disp i{font-style:normal;color:var(--azul)}
+.contato-canais{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px;
+  font-size:clamp(16px,1.6vw,20px);font-weight:700;letter-spacing:-.01em}
+.contato-canais a{color:var(--azul-claro);transition:color .3s}
+.contato-canais a:hover{color:#fff}
+.contato-canais i{font-style:normal;color:rgba(250,250,250,.35);font-weight:400}
+.quem{display:flex;align-items:center;gap:16px;margin-top:36px;background:#101010;
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 20px;max-width:400px}
+.quem img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.quem b{display:block;font-size:15px;color:#FAFAFA}
+.quem span{font-size:13px;color:rgba(250,250,250,.55)}
+.quiz{background:#FFFFFF;border-radius:18px;padding:32px 30px 34px;color:#0A0A0A;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.65)}
+.qprog{display:flex;gap:6px;margin-bottom:24px}
+.qprog i{height:3px;flex:1;border-radius:9999px;background:rgba(10,10,10,.1);transition:background .4s}
+.qprog i.on{background:var(--azul)}
+.qpergunta{font-size:20px;font-weight:700;letter-spacing:-.025em;margin:0 0 20px;min-height:52px;color:#0A0A0A}
+.qops{display:flex;flex-direction:column;gap:9px}
+.qop{text-align:left;background:#F6F6F6;border:1px solid rgba(10,10,10,.08);border-radius:11px;
+  padding:15px 17px;font-size:14.5px;color:#0A0A0A;cursor:pointer;
+  display:flex;align-items:center;gap:12px;transition:background .3s,border-color .3s,transform .2s}
+.qop:hover{background:#fff;border-color:var(--azul);transform:translateX(3px)}
+.qop i{width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(10,10,10,.2);flex-shrink:0}
+.qvoltar{margin-top:16px;background:none;border:0;color:rgba(10,10,10,.45);font-size:13px;
+  cursor:pointer;padding:6px 2px}
+.qvoltar:hover{color:#0A0A0A}
+.qfinal{display:none}
+.qfinal.on{display:block}
+.qcheck{width:52px;height:52px;border-radius:50%;background:rgba(59,108,255,.12);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.qcheck svg{width:25px;height:25px;stroke:var(--azul);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.qresumo{background:#F6F6F6;border-radius:11px;padding:16px 18px;margin:18px 0 22px;
+  font-size:13.5px;color:rgba(10,10,10,.6);line-height:1.8}
+.qresumo b{color:#0A0A0A}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:#0A0A0A;color:#fff;border:0;border-radius:9999px;padding:16px 28px;
+  font-size:15px;font-weight:600;cursor:pointer;transition:background .3s,transform .25s var(--ease)}
+.btn-wa:hover{background:var(--azul);transform:translateY(-2px)}
+.btn-wa svg{width:17px;height:17px;fill:currentColor}
+
+/* ---------- rodape preto com o nome gigante cortado ---------- */
+.rodape{padding:52px 0 0;overflow:hidden;border-bottom:0}
+.rodape-row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between;
+  padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+.rodape-row .rotulo{color:rgba(250,250,250,.4);display:block;margin-bottom:12px}
+.rodape-row a{color:rgba(250,250,250,.72);font-size:14px;transition:color .3s}
+.rodape-row a:hover{color:#fff}
+.rodape-links{display:flex;gap:22px;flex-wrap:wrap}
+.rodape-nota{font-size:12.5px;color:rgba(250,250,250,.4);margin:0}
+.rodape-nome{display:block;text-align:center;font-size:clamp(44px,10.6vw,152px);
+  color:rgba(250,250,250,.96);margin:32px 0 -.26em;line-height:1;white-space:nowrap}
+
+/* ---------- FAB do WhatsApp: verde oficial (o Guilherme preferiu) ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:70;width:54px;height:54px;border-radius:9999px;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 34px -12px rgba(37,211,102,.55);transition:transform .3s var(--ease),background .3s}
+.fab svg{width:25px;height:25px;fill:#fff}
+.fab:hover{transform:scale(1.08);background:#1EBE5D}
+
+/* banner de cookie */
+body .is7-cookie{bottom:12px;left:12px;right:96px;max-width:400px;padding:15px 17px;border-radius:14px}
+body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
+
+/* ---------- cursor customizado ---------- */
+.tem-cursor, .tem-cursor a, .tem-cursor button{cursor:none}
+.cur-ponto,.cur-anel{position:fixed;top:0;left:0;pointer-events:none;z-index:99;border-radius:50%}
+.cur-ponto{width:6px;height:6px;background:var(--tinta)}
+.cur-anel{width:34px;height:34px;border:1px solid var(--linha-2);
+  transition:width .3s var(--ease),height .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease)}
+.cur-anel.ativo{width:58px;height:58px;border-color:var(--azul);background:rgba(59,108,255,.09)}
+/* sobre as secoes pretas fixas (e o quiz branco dentro delas) inverte */
+.cur-ponto.claro{background:#FAFAFA}
+.cur-anel.claro{border-color:rgba(255,255,255,.5)}
+.cur-ponto.escuro-pto{background:#0A0A0A}
+.cur-anel.escuro-pto{border-color:rgba(10,10,10,.4)}
+
+/* ---------- responsivo ---------- */
+@media(max-width:1100px){
+  .selo-giro{right:-8px}
+}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  /* no celular o rosto vira o FUNDO da primeira dobra (pedido do Guilherme):
+     a foto cobre o hero, um degrade escuro garante a leitura e o texto fica
+     claro nos dois temas (a dobra e escura mesmo no tema claro) */
+  .hero{min-height:100svh;display:flex;align-items:flex-end;background:#0A0A0A;
+    padding:110px 0 56px}
+  .hero-bg{display:block;position:absolute;inset:0;overflow:hidden}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:top center;
+    filter:saturate(.95)}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(10,10,10,.14) 0%,rgba(10,10,10,.42) 42%,rgba(10,10,10,.9) 74%,#0A0A0A 96%)}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .hero-card{display:none}
+  .hero-headline{color:#FAFAFA}
+  .hero .lead{color:rgba(250,250,250,.78)}
+  .btn-orc{background:#FAFAFA;color:#0A0A0A}
+  .btn-orc:hover{background:var(--azul);color:#fff}
+  .hp-txt{color:rgba(250,250,250,.66)}
+  .hp-txt b{color:#fff}
+  .hp-fotos i{border-color:#0A0A0A}
+  .hero-mouse svg{stroke:rgba(250,250,250,.55)}
+  .gal-card{width:clamp(260px,64vw,360px)}
+  .geo-grid{grid-template-columns:1fr}
+  .sobre-grid,.contato-grid,.proc-grid{grid-template-columns:1fr;gap:44px}
+  .sobre-foto{max-width:100%}
+  .selo-giro{right:8px;bottom:-28px;width:138px;height:138px}
+  .servico{grid-template-columns:44px minmax(0,1fr)}
+  .servico .seta{display:none}
+}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .nav{display:none}
+  .hdr-row{height:72px}
+  .marca{padding:10px 14px;font-size:11.5px}
+  .btn-hdr{padding:11px 14px;font-size:11px}
+  .tema-btn{width:40px;height:40px}
+  .hero{padding:120px 0 60px}
+  .manifesto{padding:90px 0 84px}
+  .servicos-sec{padding:84px 0 90px}
+  .servico{padding:28px 4px}
+  .servico:hover{padding-left:12px}
+  .busca-sec{padding-bottom:90px}
+  .projetos-sec{padding:96px 0 84px}
+  .proc-sec{padding-bottom:100px}
+  .sobre-sec{padding-bottom:110px}
+  .contato-sec{padding:90px 0 84px}
+  .quiz{padding:24px 20px 26px}
+  .passo{grid-template-columns:34px 1fr;gap:12px}
+  .passo p{grid-column:2}
+  .dlg-rodape{flex-direction:row;padding:12px 14px}
+  body .is7-cookie{right:12px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  .linha-mask>span,.palavra>span{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-row">
+    <a class="marca" href="#topo"><span>Guilherme</span><span>Llanos<i>.</i></span></a>
+    <nav class="nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <div class="hdr-acoes">
+      <!-- so o alternador de tema: o unico WhatsApp visivel e o botao fixo
+           do canto inferior (pedido do Guilherme) -->
+      <button type="button" class="tema-btn" id="tema-btn" aria-label="Alternar entre tema escuro e claro">
+        <svg class="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M4.3 4.3l1.7 1.7M18 18l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.3 19.7 6 18M18 6l1.7-1.7"/></svg>
+        <svg class="lua" viewBox="0 0 24 24"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero">
+    <!-- so aparece no celular: o rosto como fundo da dobra -->
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/guilherme/perfil.webp" alt="" width="880" height="1100" loading="eager"/>
+    </div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-txt">
+            <h1 class="hero-headline" id="h1-hero">
+            <span class="linha-mask"><span style="--i:1">Transmita</span></span>
+            <span class="linha-mask"><span style="--i:2">uma imagem</span></span>
+            <span class="linha-mask"><span style="--i:3">de qualidade.</span></span>
+            <span class="linha-mask"><span style="--i:4" class="azul">Atraia mais.</span></span>
+            <span class="linha-mask"><span style="--i:5" class="azul italico">Venda mais.</span></span>
+          </h1>
+          <p class="lead rv" style="--i:6">
+            Não apenas bonito, mas construído para vender.
+          </p>
+          <div class="hero-ctas rv" style="--i:7">
+            <a class="btn-orc" href="https://wa.me/5541987430349?text=Ol%C3%A1%20Guilherme!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+              Fazer orçamento
+              <svg viewBox="0 0 32 32"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.1-1.932 2.014-3.168 2.282-.846.18-1.95.324-5.668-1.218-4.76-1.972-7.822-6.8-8.06-7.116-.228-.316-1.916-2.554-1.916-4.872 0-2.318 1.214-3.456 1.644-3.928.39-.428 1.022-.624 1.63-.624.196 0 .372.01.53.018.468.02.702.048 1.012.784.386.918 1.326 3.236 1.442 3.472.118.236.236.55.078.866-.148.326-.278.53-.514.808-.236.278-.458.492-.694.792-.216.26-.46.538-.196.996.264.45 1.174 1.936 2.522 3.136 1.732 1.54 3.192 2.02 3.642 2.236.35.168.766.128 1.04-.168.348-.382.78-.998 1.218-1.606.314-.434.708-.49 1.098-.332.396.148 2.508 1.182 2.938 1.398.43.216.716.324.822.504.104.18.104 1.042-.286 2.142z"/></svg>
+            </a>
+          </div>
+          <!-- prova social do hero: as bolinhas sao prints REAIS de projetos
+               (nao avatares de banco) e o numero e o real da casa -->
+          <div class="hero-prova rv" style="--i:8">
+            <span class="hp-fotos" aria-hidden="true">
+              <i style="background-image:url(assets/portfolio/card/neo-sorriso-curitiba.webp)"></i>
+              <i style="background-image:url(assets/portfolio/card/fabiguinhocampinas.webp)"></i>
+              <i style="background-image:url(assets/portfolio/card/mk-vinhos.webp)"></i>
+            </span>
+            <span class="hp-txt">Faça como quem já saiu na frente:<br/><b>mais de 100 projetos entregues</b></span>
+          </div>
+        </div>
+
+        <div class="hero-card rv" style="--i:2">
+          <img src="assets/guilherme/perfil.webp" alt="Guilherme Llanos" width="880" height="1100" fetchpriority="high"/>
+          <div class="hero-card-rodape">
+            <b>Guilherme Llanos</b>
+            <span>Especialista em sites e landing pages</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-mouse rv" style="--i:8" aria-hidden="true">
+        <svg viewBox="0 0 27 42"><rect x="1.5" y="1.5" width="24" height="39" rx="12"/><line class="roda" x1="13.5" y1="10" x2="13.5" y2="17"/></svg>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ dado real com fonte: credibilidade e design ============ -->
+  <section class="dado-sec">
+    <div class="wrap">
+      <span class="rotulo rv">Lindgaard et al. &#183; Behaviour &amp; Information Technology</span>
+      <h2 class="dado-frase rv" style="--i:1">Um visitante leva <b>0,05 segundos</b>
+      para formar a primeira impressão do seu site.</h2>
+    </div>
+  </section>
+
+  <!-- ============ faixa de pills: o que o site entrega (ref. Bernardo) ============ -->
+  <div class="pills" aria-hidden="true" id="servicos">
+    <div class="pills-trilho">
+      <span class="pill">Mais autoridade</span><span class="pill">Mais vendas</span><span class="pill">Mais credibilidade</span><span class="pill">Mais clientes</span><span class="pill">Mais posicionamento</span><span class="pill">Pronto para receber tráfego</span><span class="pill">Ser encontrado no Google</span><span class="pill">Mais autoridade</span><span class="pill">Mais vendas</span><span class="pill">Mais credibilidade</span><span class="pill">Mais clientes</span><span class="pill">Mais posicionamento</span><span class="pill">Pronto para receber tráfego</span><span class="pill">Ser encontrado no Google</span>
+    </div>
+  </div>
+
+  <!-- ============ 3. SERVICOS ============ -->
+  <section class="escura servicos-sec">
+    <div class="wrap">
+      <span class="rotulo rv">Seu site com um papel claro no negócio</span>
+
+      <a class="servico rv" href="#conversar">
+        <span class="num">01</span>
+        <span>
+          <span class="nome">Landing pages</span>
+          <span class="tags"><span>Oferta única</span><span>Anúncios</span><span>Conversão</span></span>
+        </span>
+        <span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <!-- landing page e pagina de vendas sao a mesma coisa pro Guilherme:
+           ficou so Landing pages, 3 servicos no total -->
+      <a class="servico rv" href="#conversar">
+        <span class="num">02</span>
+        <span>
+          <span class="nome">Sites institucionais</span>
+          <span class="tags"><span>Autoridade</span><span>Confiança</span><span>Presença completa</span></span>
+        </span>
+        <span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="servico rv" href="#conversar">
+        <span class="num">03</span>
+        <span>
+          <span class="nome">E-commerce</span>
+          <span class="tags"><span>Catálogo</span><span>Checkout</span><span>Venda todo dia</span></span>
+        </span>
+        <span class="seta"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 4. SEO / AEO / GEO ============ -->
+  <section class="escura busca-sec" id="busca">
+    <div class="wrap">
+      <span class="rotulo rv">Onde seu cliente procura, seu site aparece</span>
+      <h2 class="rv" style="--i:1">Pronto pro Google.<br/>E pronto pras IAs.</h2>
+      <div class="geo-grid">
+        <article class="geo rv" style="--i:0">
+          <span class="geo-sigla">SEO</span>
+          <h3>Busca do Google</h3>
+          <p>Estrutura técnica, velocidade e conteúdo organizados para o Google
+          entender e mostrar o seu site pra quem procura o seu serviço.</p>
+        </article>
+        <article class="geo rv" style="--i:1">
+          <span class="geo-sigla">AEO</span>
+          <h3>Motores de resposta</h3>
+          <p>Informação clara e direta para assistentes de busca responderem
+          perguntas do seu cliente usando o conteúdo do seu site.</p>
+        </article>
+        <article class="geo rv" style="--i:2">
+          <span class="geo-sigla">GEO</span>
+          <h3>IAs generativas</h3>
+          <p>Dados estruturados e sinais que ajudam ChatGPT, Gemini e outras
+          IAs a citarem o seu negócio quando alguém pede uma indicação.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. PROJETOS ============ -->
+  <section class="projetos-sec" id="projetos">
+    <div class="wrap proj-topo">
+      <span class="rotulo rv">Projetos selecionados</span>
+    </div>
+    <div class="galeria">
+      <!-- fileira 1 desliza pra esquerda; o conteudo e duplicado pro loop -->
+      <div class="gal-faixa">
+        <div class="gal-trilho ida">
+          <div class="gal-card"><img src="assets/portfolio/card/neo-sorriso-curitiba.webp" alt="Site da Neo Sorriso, odontologia em Curitiba" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Neo Sorriso</b><span>Odontologia</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/fabiguinhocampinas.webp" alt="Site da Fabi Guincho, guincho 24h em Campinas" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Fabi Guincho</b><span>Guincho 24h</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/mk-vinhos.webp" alt="Loja virtual da MK Distribuidora de Vinhos" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>MK Vinhos</b><span>Loja virtual</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/neo-sorriso-curitiba.webp" alt="" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Neo Sorriso</b><span>Odontologia</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/fabiguinhocampinas.webp" alt="" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Fabi Guincho</b><span>Guincho 24h</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/mk-vinhos.webp" alt="" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>MK Vinhos</b><span>Loja virtual</span></div></div>
+        </div>
+      </div>
+      <!-- fileira 2 desliza pra direita -->
+      <div class="gal-faixa">
+        <div class="gal-trilho volta">
+          <div class="gal-card"><img src="assets/portfolio/card/esmalteria-da-re.webp" alt="Site da Esmalteria da Rê" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Esmalteria da Rê</b><span>Beleza</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/nutrirafaelagualberto.webp" alt="Site da nutricionista Rafaela Gualberto" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Nutri Rafaela</b><span>Nutrição</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/tribbo-street.webp" alt="Site da Tribbo Street" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Tribbo Street</b><span>Streetwear</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/esmalteria-da-re.webp" alt="" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Esmalteria da Rê</b><span>Beleza</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/nutrirafaelagualberto.webp" alt="" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Nutri Rafaela</b><span>Nutrição</span></div></div>
+          <div class="gal-card"><img src="assets/portfolio/card/tribbo-street.webp" alt="" loading="lazy" width="720" height="450"/><div class="gal-corpo"><b>Tribbo Street</b><span>Streetwear</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5b. AVALIACOES (prints do WhatsApp, carrossel suave) ============ -->
+  <section class="avaliacoes" id="avaliacoes">
+    <div class="wrap avz-topo">
+      <span class="rotulo rv">Avaliações</span>
+      <h2 class="rv" style="--i:1">Quem contratou,<br/>recomenda.</h2>
+    </div>
+    <div class="avz-faixa">
+      <div class="avz-trilho">
+        <div class="avz-card avz-real"><img src="assets/prova-social/wilson.webp" alt="Conversa no WhatsApp com avaliação do site: ficou legal demais, show de bola" loading="lazy" width="640" height="800"/><div class="avz-rodape"><b>Wilson</b><span>WhatsApp</span></div></div>
+        <div class="avz-card"><div class="avz-chat" style="min-height:0">
+          <div class="avz-cab-real"><i class="avz-avatar">K</i><div><b>Kauê</b><span>mensagem de voz</span></div></div>
+          <div class="avz-balao recebe voz" data-audio="assets/prova-social/kaue-2.mp3">
+            <button type="button" class="voz-play" disabled aria-label="Ouvir avaliação">
+              <svg class="icone-play" viewBox="0 0 16 16"><path d="M4.5 2.5v11l9-5.5z"/></svg>
+              <svg class="icone-pausa" viewBox="0 0 16 16"><path d="M4 2h3.2v12H4zM8.8 2H12v12H8.8z"/></svg>
+            </button>
+            <span class="voz-onda" aria-hidden="true"><i style="height:20%"></i><i style="height:20%"></i><i style="height:100%"></i><i style="height:45%"></i><i style="height:99%"></i><i style="height:51%"></i><i style="height:65%"></i><i style="height:43%"></i><i style="height:28%"></i><i style="height:20%"></i><i style="height:20%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:56%"></i><i style="height:71%"></i><i style="height:20%"></i></span>
+            <span class="voz-tempo">0:03</span>
+          </div>
+          <div class="avz-rodape" style="padding:6px 2px 0"><b></b><span>WhatsApp</span></div>
+        </div></div>
+        <div class="avz-card avz-real"><img src="assets/prova-social/kaue.webp" alt="Conversa no WhatsApp do Kauê reagindo ao site com mensagens de voz" loading="lazy" width="640" height="788"/><div class="avz-rodape"><b>Kauê</b><span>WhatsApp</span></div></div>
+        <div class="avz-card avz-real"><img src="assets/prova-social/leandro.webp" alt="Conversa no WhatsApp do Leandro: nota 92 de desempenho no Google e elogios ao site" loading="lazy" width="640" height="740"/><div class="avz-rodape"><b>Leandro</b><span>WhatsApp</span></div></div>
+        <div aria-hidden="true" class="avz-card avz-real"><img src="assets/prova-social/wilson.webp" alt="Conversa no WhatsApp com avaliação do site: ficou legal demais, show de bola" loading="lazy" width="640" height="800"/><div class="avz-rodape"><b>Wilson</b><span>WhatsApp</span></div></div>
+        <div aria-hidden="true" class="avz-card"><div class="avz-chat" style="min-height:0">
+          <div class="avz-cab-real"><i class="avz-avatar">K</i><div><b>Kauê</b><span>mensagem de voz</span></div></div>
+          <div class="avz-balao recebe voz" data-audio="assets/prova-social/kaue-2.mp3">
+            <button type="button" class="voz-play" disabled aria-label="Ouvir avaliação" tabindex="-1">
+              <svg class="icone-play" viewBox="0 0 16 16"><path d="M4.5 2.5v11l9-5.5z"/></svg>
+              <svg class="icone-pausa" viewBox="0 0 16 16"><path d="M4 2h3.2v12H4zM8.8 2H12v12H8.8z"/></svg>
+            </button>
+            <span class="voz-onda" aria-hidden="true"><i style="height:20%"></i><i style="height:20%"></i><i style="height:100%"></i><i style="height:45%"></i><i style="height:99%"></i><i style="height:51%"></i><i style="height:65%"></i><i style="height:43%"></i><i style="height:28%"></i><i style="height:20%"></i><i style="height:20%"></i><i style="height:58%"></i><i style="height:50%"></i><i style="height:56%"></i><i style="height:71%"></i><i style="height:20%"></i></span>
+            <span class="voz-tempo">0:03</span>
+          </div>
+          <div class="avz-rodape" style="padding:6px 2px 0"><b></b><span>WhatsApp</span></div>
+        </div></div>
+        <div aria-hidden="true" class="avz-card avz-real"><img src="assets/prova-social/kaue.webp" alt="Conversa no WhatsApp do Kauê reagindo ao site com mensagens de voz" loading="lazy" width="640" height="788"/><div class="avz-rodape"><b>Kauê</b><span>WhatsApp</span></div></div>
+        <div aria-hidden="true" class="avz-card avz-real"><img src="assets/prova-social/leandro.webp" alt="Conversa no WhatsApp do Leandro: nota 92 de desempenho no Google e elogios ao site" loading="lazy" width="640" height="740"/><div class="avz-rodape"><b>Leandro</b><span>WhatsApp</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. PROCESSO ============ -->
+  <section class="proc-sec" id="processo">
+    <div class="wrap">
+      <div class="proc-grid">
+        <div class="sec-topo">
+          <span class="rotulo rv">Como funciona</span>
+          <h2 class="rv" style="--i:1">Clareza em cada etapa.</h2>
+          <p class="lead rv" style="--i:2">
+            Você sabe o que está sendo feito, por que está sendo feito e como isso
+            ajuda o seu negócio.
+          </p>
+        </div>
+        <div class="passos">
+          <div class="passo rv" style="--i:0">
+            <i>01</i>
+            <h3>Diagnóstico</h3>
+            <p>Entendo seu negócio, sua oferta e a etapa do funil em que o site precisa atuar.</p>
+          </div>
+          <div class="passo rv" style="--i:1">
+            <i>02</i>
+            <h3>Estratégia</h3>
+            <p>Organizo mensagem, estrutura e caminhos para o visitante tomar uma decisão.</p>
+          </div>
+          <div class="passo rv" style="--i:2">
+            <i>03</i>
+            <h3>Design + código</h3>
+            <p>Crio uma experiência única, rápida, responsiva e sem template pronto.</p>
+          </div>
+          <div class="passo rv" style="--i:3">
+            <i>04</i>
+            <h3>Lançamento</h3>
+            <p>Publico, acompanho os dados e deixo a base preparada para evoluir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. SOBRE ============ -->
+  <section class="sobre-sec" id="sobre">
+    <div class="wrap">
+      <div class="sobre-grid">
+        <div class="sobre-foto rv">
+          <img src="assets/guilherme/perfil.webp" alt="Guilherme Llanos" loading="lazy" width="880" height="1100"/>
+          <div class="selo-giro" aria-hidden="true">
+            <svg viewBox="0 0 148 148">
+              <defs><path id="circ" d="M74,74 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+              <text><textPath href="#circ">Formação em Marketing &#183; Unicuritiba &#183; Formação em Marketing &#183;</textPath></text>
+            </svg>
+            <b>5<em>+</em></b>
+          </div>
+        </div>
+
+        <div class="sobre-txt rv" style="--i:1">
+          <!-- frase que o Guilherme trouxe de referencia: posicionamento
+               disruptivo na linha da vaca roxa (sites de gente, nao de esteira) -->
+          <span class="rotulo">Criatividade humana aplicada</span>
+          <h2>Você fala direto<br/>com quem faz.</h2>
+          <p class="corpo">Sou formado em Marketing pelo Centro Universitário Curitiba
+          em 2024, com <b>mais de 5 anos de experiência</b> em marketing e
+          vendas. Aprendi que um site bonito chama atenção. Mas é a estratégia
+          que transforma atenção em oportunidade.</p>
+          <p class="corpo">Cada projeto é único, <b>sem template pronto e sem solução genérica</b>.
+          A estrutura é criada para encaixar na etapa certa do seu funil, do
+          primeiro clique ao contato.</p>
+
+          <!-- diploma.webp = pagina 1 do PDF com RG, data de nascimento e
+               codigo de validacao REMOVIDOS na propria imagem. O clique abre
+               o lightbox (dialog) em vez de nova aba: pedido do Guilherme. -->
+          <div class="docs rv">
+            <div class="cred">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              <div>
+                <b>Formação em Marketing</b>
+                <span>Centro Universitário Curitiba</span>
+              </div>
+            </div>
+            <button type="button" class="dip" id="dip-abrir" title="Ver o diploma">
+              <img src="assets/guilherme/diploma.webp" alt="Diploma de Tecnólogo em Marketing do Centro Universitário Curitiba" loading="lazy" width="1600" height="1131"/>
+            </button>
+          </div>
+
+          <div class="sobre-nums">
+            <div><b><span data-conta="100" data-prefixo="+">+100</span></b><span>projetos entregues</span></div>
+            <div><b><span data-conta="5" data-sufixo=" anos">5 anos</span></b><span>de mercado</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. CONTATO ============ -->
+  <section class="escura contato-sec" id="conversar">
+    <div class="wrap">
+      <div class="contato-grid">
+        <div>
+          <span class="rotulo rv">O próximo projeto começa aqui</span>
+          <h2 class="disp rv" style="--i:1">Vamos<br/>conversar<i>?</i></h2>
+          <div class="contato-canais rv" style="--i:2">
+            <a href="mailto:guilherme@is7mkt.com.br">guilherme@is7mkt.com.br</a>
+            <i>//</i>
+            <a href="tel:+5541987430349">(41) 98743-0349</a>
+          </div>
+          <div class="quem rv" style="--i:3">
+            <img src="assets/guilherme/perfil-quadrado.webp" alt="" width="64" height="64" loading="lazy"/>
+            <div>
+              <b>Guilherme Llanos</b>
+              <span>Eu mesmo atendo o seu projeto, do início ao fim</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz rv" style="--i:2">
+          <div class="qprog" id="qprog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+          <div id="qpasso">
+            <h3 class="qpergunta" id="qtitulo"></h3>
+            <div class="qops" id="qops"></div>
+            <button type="button" class="qvoltar" id="qvoltar" style="visibility:hidden">Voltar</button>
+          </div>
+          <div class="qfinal" id="qfinal">
+            <div class="qcheck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <h3 class="qpergunta" style="min-height:0">Pronto. Seu diagnóstico está montado.</h3>
+            <div class="qresumo" id="qresumo"></div>
+            <a class="btn-wa" id="qzap" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 32 32"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.1-1.932 2.014-3.168 2.282-.846.18-1.95.324-5.668-1.218-4.76-1.972-7.822-6.8-8.06-7.116-.228-.316-1.916-2.554-1.916-4.872 0-2.318 1.214-3.456 1.644-3.928.39-.428 1.022-.624 1.63-.624.196 0 .372.01.53.018.468.02.702.048 1.012.784.386.918 1.326 3.236 1.442 3.472.118.236.236.55.078.866-.148.326-.278.53-.514.808-.236.278-.458.492-.694.792-.216.26-.46.538-.196.996.264.45 1.174 1.936 2.522 3.136 1.732 1.54 3.192 2.02 3.642 2.236.35.168.766.128 1.04-.168.348-.382.78-.998 1.218-1.606.314-.434.708-.49 1.098-.332.396.148 2.508 1.182 2.938 1.398.43.216.716.324.822.504.104.18.104 1.042-.286 2.142z"/></svg>
+              Receber no WhatsApp</a>
+            <button type="button" class="qvoltar" id="qrefazer">Refazer as respostas</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ rodape ============ -->
+<footer class="escura rodape">
+  <div class="wrap">
+    <div class="rodape-row">
+      <div>
+        <span class="rotulo">Atalhos</span>
+        <nav class="rodape-links">
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#conversar">Contato</a>
+        </nav>
+      </div>
+      <div style="text-align:right">
+        <span class="rotulo">Guilherme Llanos</span>
+        <p class="rodape-nota">Sites estratégicos para negócios que querem crescer &#183; © 2026</p>
+        <!-- padrao dos sites da IS7: CNPJ no rodape; o consentimento LGPD
+             ja e coberto pelo banner de cookies da pagina -->
+        <p class="rodape-nota">CNPJ 50.201.864/0001-40 &#183; IS7 Mídias Digitais &#183; Curitiba/PR</p>
+      </div>
+    </div>
+  </div>
+  <span class="rodape-nome disp" aria-hidden="true">Guilherme Llanos</span>
+</footer>
+
+<!-- lightbox do diploma -->
+<dialog class="dlg" id="dip-dlg" aria-label="Diploma de Guilherme Llanos">
+  <div class="dlg-caixa">
+    <img src="assets/guilherme/diploma.webp" alt="Diploma de Tecnólogo em Marketing do Centro Universitário Curitiba" width="1600" height="1131" loading="lazy"/>
+    <div class="dlg-rodape">
+      <p><b>Guilherme Llanos Gualberto de Assis</b>
+      Tecnólogo em Marketing &#183; Centro Universitário Curitiba &#183; colação em abril de 2025</p>
+      <button type="button" class="dlg-fechar" id="dip-fechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<a class="fab" href="https://wa.me/5541987430349?text=Ol%C3%A1%20Guilherme!%20Quero%20um%20site%20que%20venda." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.1-1.932 2.014-3.168 2.282-.846.18-1.95.324-5.668-1.218-4.76-1.972-7.822-6.8-8.06-7.116-.228-.316-1.916-2.554-1.916-4.872 0-2.318 1.214-3.456 1.644-3.928.39-.428 1.022-.624 1.63-.624.196 0 .372.01.53.018.468.02.702.048 1.012.784.386.918 1.326 3.236 1.442 3.472.118.236.236.55.078.866-.148.326-.278.53-.514.808-.236.278-.458.492-.694.792-.216.26-.46.538-.196.996.264.45 1.174 1.936 2.522 3.136 1.732 1.54 3.192 2.02 3.642 2.236.35.168.766.128 1.04-.168.348-.382.78-.998 1.218-1.606.314-.434.708-.49 1.098-.332.396.148 2.508 1.182 2.938 1.398.43.216.716.324.822.504.104.18.104 1.042-.286 2.142z"/></svg>
+</a>
+
+<script src="site_v2/consent.js"></script>
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  document.body.classList.add("js");
+
+  var semMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mouseFino = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- alternador de tema ---------- */
+  document.getElementById("tema-btn").addEventListener("click", function(){
+    var raiz = document.documentElement;
+    var claro = raiz.getAttribute("data-theme") === "light";
+    if (claro) raiz.removeAttribute("data-theme");
+    else raiz.setAttribute("data-theme", "light");
+    try { localStorage.setItem("tema-lp", claro ? "dark" : "light"); } catch(e){}
+  });
+
+  /* ---------- lightbox do diploma ---------- */
+  var dlg = document.getElementById("dip-dlg");
+  var dipAbrir = document.getElementById("dip-abrir");
+  if (dlg && dipAbrir && typeof dlg.showModal === "function") {
+    dipAbrir.addEventListener("click", function(){
+      dlg.showModal();
+      document.body.style.overflow = "hidden";
+    });
+    var fechar = function(){ dlg.close(); };
+    document.getElementById("dip-fechar").addEventListener("click", fechar);
+    /* clique no backdrop fecha: o dialog e o alvo quando o clique cai fora
+       da caixa interna */
+    dlg.addEventListener("click", function(e){ if (e.target === dlg) fechar(); });
+    dlg.addEventListener("close", function(){ document.body.style.overflow = ""; });
+  } else if (dipAbrir) {
+    /* navegador sem <dialog>: abre a imagem direto */
+    dipAbrir.addEventListener("click", function(){
+      window.open("assets/guilherme/diploma.webp", "_blank", "noopener");
+    });
+  }
+
+  /* ---------- revelacao ao rolar ---------- */
+  var alvos = document.querySelectorAll(".rv, .linha-mask");
+  if ("IntersectionObserver" in window && !semMov) {
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+    alvos.forEach(function(el){ io.observe(el); });
+  } else {
+    alvos.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* o hero inteiro entra no load */
+  requestAnimationFrame(function(){
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    hero.querySelectorAll(".rv, .linha-mask").forEach(function(el){ el.classList.add("in"); });
+  });
+
+  /* ---------- cursor customizado ---------- */
+  if (mouseFino && !semMov) {
+    document.documentElement.classList.add("tem-cursor");
+    var ponto = document.createElement("div"); ponto.className = "cur-ponto";
+    var anel = document.createElement("div"); anel.className = "cur-anel";
+    document.body.appendChild(anel); document.body.appendChild(ponto);
+    var mx = -100, my = -100, ax = -100, ay = -100;
+    document.addEventListener("mousemove", function(ev){
+      mx = ev.clientX; my = ev.clientY;
+      ponto.style.transform = "translate(" + (mx - 3) + "px," + (my - 3) + "px)";
+      var alvo = ev.target.closest("a,button,.qop");
+      anel.classList.toggle("ativo", !!alvo);
+      /* quiz branco dentro da secao preta: cursor escuro; secoes pretas:
+         cursor claro; resto: cor do tema */
+      var noQuiz = !!ev.target.closest(".quiz");
+      var naEscura = !noQuiz && !!ev.target.closest(".escura");
+      ponto.classList.toggle("escuro-pto", noQuiz);
+      anel.classList.toggle("escuro-pto", noQuiz);
+      ponto.classList.toggle("claro", naEscura);
+      anel.classList.toggle("claro", naEscura);
+    }, { passive:true });
+    (function segue(){
+      ax += (mx - ax) * 0.16; ay += (my - ay) * 0.16;
+      anel.style.transform = "translate(" + (ax - anel.offsetWidth/2) + "px," + (ay - anel.offsetHeight/2) + "px)";
+      requestAnimationFrame(segue);
+    })();
+  }
+
+  /* ---------- contadores animados ---------- */
+  var contadores = document.querySelectorAll("[data-conta]");
+  if (contadores.length && "IntersectionObserver" in window && !semMov) {
+    var ioC = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        ioC.unobserve(e.target);
+        var el = e.target, alvo = +el.dataset.conta;
+        var pre = el.dataset.prefixo || "", suf = el.dataset.sufixo || "";
+        /* congela a largura final antes de contar do zero (evita CLS) */
+        el.style.display = "inline-block";
+        el.style.minWidth = el.offsetWidth + "px";
+        var ini = performance.now(), dur = 1400;
+        (function passo(t){
+          var p = Math.min(1, (t - ini) / dur);
+          var v = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+          el.textContent = pre + v + suf;
+          if (p < 1) requestAnimationFrame(passo);
+        })(ini);
+      });
+    }, { threshold: .6 });
+    contadores.forEach(function(el){ ioC.observe(el); });
+  }
+
+  /* ---------- decodificacao nos rotulos mono ---------- */
+  var GLIFOS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  function decodifica(el){
+    var original = el.textContent;
+    var ini = performance.now(), dur = Math.min(900, 40 * original.length + 300);
+    (function passo(t){
+      var p = Math.min(1, (t - ini) / dur);
+      var fixas = Math.floor(original.length * p);
+      var saida = original.slice(0, fixas);
+      for (var i = fixas; i < original.length; i++) {
+        var c = original[i];
+        saida += (c === " " || c === ".") ? c : GLIFOS[(Math.random() * GLIFOS.length) | 0];
+      }
+      el.textContent = saida;
+      if (p < 1) requestAnimationFrame(passo);
+      else el.textContent = original;
+    })(ini);
+  }
+  if ("IntersectionObserver" in window && !semMov) {
+    var ioD = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        ioD.unobserve(e.target);
+        decodifica(e.target);
+      });
+    }, { threshold: .8 });
+    document.querySelectorAll(".rotulo").forEach(function(el){
+      if (el.closest(".rodape") || el.closest(".proj-corpo")) return;
+      ioD.observe(el);
+    });
+  }
+
+  /* ---------- tilt 3D nos cards de projeto ---------- */
+  if (mouseFino && !semMov) {
+    document.querySelectorAll(".proj").forEach(function(card){
+      card.addEventListener("mousemove", function(ev){
+        var r = card.getBoundingClientRect();
+        var rx = ((ev.clientY - r.top) / r.height - .5) * -4;
+        var ry = ((ev.clientX - r.left) / r.width - .5) * 4;
+        card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      });
+      card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- botao magnetico ---------- */
+  if (mouseFino && !semMov) {
+    document.querySelectorAll(".btn-wa, .btn-orc").forEach(function(b){
+      b.addEventListener("mousemove", function(ev){
+        var r = b.getBoundingClientRect();
+        var x = (ev.clientX - r.left - r.width/2) * 0.18;
+        var y = (ev.clientY - r.top - r.height/2) * 0.28;
+        b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      });
+      b.addEventListener("mouseleave", function(){ b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- carrossel das avaliacoes: autoplay suave + arrasto ---------- */
+  (function(){
+    var faixa = document.querySelector(".avz-faixa");
+    if (!faixa) return;
+    var arrastando = false, moveu = 0, x0 = 0, s0 = 0, pausadoAte = 0;
+    /* loop continuo: o trilho tem o conteudo duplicado; ao passar da metade
+       (ou voltar antes do zero) o scroll e reancorado sem salto visivel */
+    function enlaca(){
+      var metade = faixa.scrollWidth / 2;
+      if (metade <= 0) return;
+      if (faixa.scrollLeft >= metade) faixa.scrollLeft -= metade;
+      else if (faixa.scrollLeft < 1) faixa.scrollLeft += metade;
+    }
+    faixa.addEventListener("scroll", enlaca, { passive:true });
+    ["wheel","touchstart","pointerdown"].forEach(function(ev){
+      faixa.addEventListener(ev, function(){ pausadoAte = performance.now() + 4000; }, { passive:true });
+    });
+    /* arrasto com o mouse */
+    faixa.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    faixa.addEventListener("pointerdown", function(e){
+      if (e.pointerType !== "mouse") return;
+      /* down em botao/link nao vira arrasto: o pointer capture roubaria o
+         click do botao (o play dos audios morreria) */
+      if (e.target.closest("button,a")) return;
+      e.preventDefault();
+      arrastando = true; moveu = 0; x0 = e.clientX; s0 = faixa.scrollLeft;
+      faixa.classList.add("arrastando");
+      faixa.setPointerCapture(e.pointerId);
+    });
+    faixa.addEventListener("pointermove", function(e){
+      if (!arrastando) return;
+      moveu = Math.max(moveu, Math.abs(e.clientX - x0));
+      faixa.scrollLeft = s0 - (e.clientX - x0);
+    });
+    ["pointerup","pointercancel"].forEach(function(ev){
+      faixa.addEventListener(ev, function(){ arrastando = false; faixa.classList.remove("arrastando"); });
+    });
+    /* um arrasto nao pode disparar o play dos audios no soltar */
+    faixa.addEventListener("click", function(e){
+      if (moveu > 8) { e.stopPropagation(); e.preventDefault(); moveu = 0; }
+    }, true);
+    if (!semMov) {
+      /* acumulador proprio em float: scrollLeft arredonda pra inteiro e um
+         incremento de meio pixel por quadro se perderia */
+      var pos = 1;
+      faixa.scrollLeft = 1;
+      (function anda(t){
+        if (!arrastando && t > pausadoAte) {
+          if (Math.abs(faixa.scrollLeft - pos) > 2) pos = faixa.scrollLeft;
+          pos += 0.45;
+          var metade = faixa.scrollWidth / 2;
+          if (metade > 0 && pos >= metade) pos -= metade;
+          faixa.scrollLeft = pos;
+        } else {
+          pos = faixa.scrollLeft;
+        }
+        requestAnimationFrame(anda);
+      })(0);
+    }
+  })();
+
+  /* ---------- mensagem de voz das avaliacoes ----------
+     Cada balao .voz com data-audio preenchido vira um player: play/pausa,
+     onda pintando o progresso e tempo restante. Sem data-audio o botao fica
+     desabilitado (aguardando o audio real do cliente). So um toca por vez. */
+  var vozAtiva = null;
+  function formataTempo(s){
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  document.querySelectorAll(".avz-balao.voz").forEach(function(balao){
+    var src = (balao.dataset.audio || "").trim();
+    if (!src) return;
+    var btn = balao.querySelector(".voz-play");
+    var tempo = balao.querySelector(".voz-tempo");
+    var barras = balao.querySelectorAll(".voz-onda i");
+    var audio = new Audio(src);
+    audio.preload = "metadata";
+    btn.disabled = false;
+    audio.addEventListener("loadedmetadata", function(){
+      tempo.textContent = formataTempo(audio.duration);
+    });
+    audio.addEventListener("timeupdate", function(){
+      var p = audio.duration ? audio.currentTime / audio.duration : 0;
+      var acesas = Math.round(p * barras.length);
+      barras.forEach(function(b, i){ b.classList.toggle("ativa", i < acesas); });
+      tempo.textContent = formataTempo(audio.duration - audio.currentTime);
+    });
+    audio.addEventListener("ended", function(){
+      btn.classList.remove("tocando");
+      barras.forEach(function(b){ b.classList.remove("ativa"); });
+      tempo.textContent = formataTempo(audio.duration);
+      if (vozAtiva === audio) vozAtiva = null;
+    });
+    btn.addEventListener("click", function(){
+      if (audio.paused) {
+        if (vozAtiva && vozAtiva !== audio) vozAtiva.pause();
+        audio.play();
+        vozAtiva = audio;
+        btn.classList.add("tocando");
+      } else {
+        audio.pause();
+        btn.classList.remove("tocando");
+      }
+    });
+    audio.addEventListener("pause", function(){ btn.classList.remove("tocando"); });
+  });
+
+  /* ---------- quiz (a mecanica das outras versoes, que o Guilherme aprovou) ---------- */
+  var PERGUNTAS = [
+    { t:"O que você precisa hoje?", ops:[
+      "Um site do zero, ainda não tenho",
+      "Refazer meu site atual",
+      "Uma landing page para anúncios",
+      "Ainda não sei, quero orientação" ] },
+    { t:"Como está sua presença online agora?", ops:[
+      "Só Instagram",
+      "Tenho site, mas não gera contato",
+      "Tenho site e tráfego pago rodando",
+      "Praticamente nada" ] },
+    { t:"Qual é o objetivo principal?", ops:[
+      "Receber contatos no WhatsApp",
+      "Vender produto online",
+      "Passar autoridade e profissionalismo",
+      "Ser encontrado no Google" ] },
+    { t:"Para quando você precisa?", ops:[
+      "Para ontem, é urgente",
+      "Nas próximas semanas",
+      "Estou pesquisando ainda" ] }
+  ];
+  var respostas = [], passo = 0;
+  var qtitulo = document.getElementById("qtitulo"), qops = document.getElementById("qops"),
+      qprog = document.getElementById("qprog"), qvoltar = document.getElementById("qvoltar"),
+      qpasso = document.getElementById("qpasso"), qfinal = document.getElementById("qfinal"),
+      qresumo = document.getElementById("qresumo"), qzap = document.getElementById("qzap");
+
+  function desenha(){
+    var p = PERGUNTAS[passo];
+    qtitulo.textContent = p.t;
+    qops.innerHTML = "";
+    p.ops.forEach(function(op){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "qop";
+      b.innerHTML = "<i></i>" + op;
+      b.addEventListener("click", function(){ escolhe(op); });
+      qops.appendChild(b);
+    });
+    [].forEach.call(qprog.children, function(i,ix){ i.classList.toggle("on", ix <= passo); });
+    qvoltar.style.visibility = passo > 0 ? "visible" : "hidden";
+  }
+  function escolhe(op){
+    respostas[passo] = op;
+    if (passo < PERGUNTAS.length-1) { passo++; desenha(); }
+    else { fim(); }
+  }
+  function fim(){
+    qpasso.style.display = "none";
+    qfinal.classList.add("on");
+    qresumo.innerHTML = respostas.map(function(r,i){
+      return "<b>" + (i+1) + ".</b> " + r;
+    }).join("<br/>");
+    var msg = "Olá Guilherme! Fiz o diagnóstico no seu site:\n"
+      + "\nPreciso: " + respostas[0]
+      + "\nHoje tenho: " + respostas[1]
+      + "\nObjetivo: " + respostas[2]
+      + "\nPrazo: " + respostas[3]
+      + "\n\nPode me passar o diagnóstico?";
+    qzap.href = "https://wa.me/5541987430349?text=" + encodeURIComponent(msg);
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "generate_lead", { method: "quiz_criar_site_v3" });
+    }
+  }
+  qvoltar.addEventListener("click", function(){ if(passo>0){ passo--; desenha(); } });
+  document.getElementById("qrefazer").addEventListener("click", function(){
+    respostas = []; passo = 0;
+    qfinal.classList.remove("on"); qpasso.style.display = "";
+    desenha();
+  });
+  desenha();
+})();
+</script>
+</body>
+</html>

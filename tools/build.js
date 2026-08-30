@@ -45,6 +45,22 @@ if (fs.existsSync(path.join(SRC, "links.html"))) {
 if (fs.existsSync(path.join(SRC, "criar-site.html"))) {
   PAGES.push({ in: "criar-site.html", out: "criar-site.html" });
 }
+// /criar-site-v2 — variacao EXPERIMENTAL da LP: hero "vista da orbita"
+// (referencia wearebrand.io) + secao da vaca roxa (Seth Godin). Pedido do
+// Guilherme em 27/08/2026 como versao a parte pra avaliar. Se ele nao
+// aprovar: apagar src/criar-site-v2.html e este bloco, e nada mais muda.
+if (fs.existsSync(path.join(SRC, "criar-site-v2.html"))) {
+  PAGES.push({ in: "criar-site-v2.html", out: "criar-site-v2.html" });
+}
+// /criar-site-v3 — variacao EXPERIMENTAL dark (com toggle claro) na estrutura
+// do template Portfolio-white-theme que o Guilherme mandou. Reconstruida em
+// codigo proprio (CSS + IntersectionObserver): a primeira tentativa usando o
+// codigo do tema (jQuery + GSAP, ~1MB) tinha hover com glitch, formulario
+// brigando com o ScrollSmoother e licenca indefinida. Se nao aprovar:
+// apagar src/criar-site-v3.html e este bloco.
+if (fs.existsSync(path.join(SRC, "criar-site-v3.html"))) {
+  PAGES.push({ in: "criar-site-v3.html", out: "criar-site-v3.html" });
+}
 // Paginas de nicho: privadas (noindex, fora do menu e do sitemap), enviadas
 // por link direto pro prospect do segmento. Basta criar src/<nicho>.html
 // usando NichoPage.jsx que ela entra no build sozinha.
