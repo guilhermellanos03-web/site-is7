@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Guilherme Llanos | Sites que vendem</title>
-<meta name="description" content="Sites e landing pages 100% personalizados, feitos para converter no WhatsApp. Por Guilherme Llanos, criador de sites. Curitiba e todo o Brasil."/>
+<meta name="description" content="Sites e landing pages 100% personalizados, feitos para converter no WhatsApp. Por Guilherme Llanos, especialista em sites. Curitiba e todo o Brasil."/>
 
 <!-- noindex por enquanto: e um MODELO local, vai pro link da bio quando aprovado.
      Quando publicar, decidir se indexa (hoje a home e o /portfolio ja rankeiam
@@ -17,629 +17,656 @@
 <meta property="og:image" content="https://is7mkt.com.br/assets/is7-og.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta name="theme-color" content="#070A14"/>
+<meta name="theme-color" content="#0A0A0A"/>
 <link rel="icon" href="/assets/is7-simbolo.webp" type="image/webp"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'"/>
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"/></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"/>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"/></noscript>
 
 <style>
-/* Fallbacks com metrica casada: mesma tecnica que zerou o CLS da home. */
-@font-face{font-family:'Montserrat Fallback';src:local('Arial');size-adjust:113.35%;ascent-override:85.79%;descent-override:22.25%;line-gap-override:0%}
+/* Fallback com metrica casada, mesma tecnica que zerou o CLS da home: sem
+   isso o texto pinta na fonte do sistema e reacomoda quando a web font chega. */
 @font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.12%;ascent-override:90.20%;descent-override:22.48%;line-gap-override:0%}
 
+/* =========================================================================
+   PALETA: preto e branco premium, azul so como acento pontual.
+   Direcao dada pelo Guilherme a partir do modelo da v0 e das referencias
+   (krioscreative, revvistudios): o contraste faz o trabalho, a cor entra
+   com conta-gotas. A ultima dobra inverte para fundo claro, como no modelo.
+   ========================================================================= */
 :root{
-  --bg:#070A14; --bg-2:#0A0F1E; --profundo:#04070F;
-  --surface:#0E1426; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.16);
-  --fg:#F4F6FB; --fg-muted:#98A1BC; --fg-dim:#737EA2;
-  --accent:#3B6CFF; --accent-2:#2F4FD8; --accent-bright:#5B8CFF;
-  --gelo:#DCE8FF; --gelo-2:#9FBEF5;
-  --grad:linear-gradient(118deg,#2F4FD8 0%,#3B6CFF 55%,#4A7BFF 100%);
-  --wa:#25D366;
-  --serif:'Montserrat','Montserrat Fallback',system-ui,sans-serif;
+  --preto:#0A0A0A;
+  --preto-2:#111111;
+  --carvao:#161616;
+  --carvao-2:#1C1C1C;
+  --linha:rgba(255,255,255,.09);
+  --linha-2:rgba(255,255,255,.16);
+  --branco:#FAFAFA;
+  --cinza:#8C8C8C;
+  --cinza-2:#5E5E5E;
+  --azul:#3B6CFF;
+  --azul-claro:#5B8CFF;
+  --claro:#EDEDED;      /* fundo da dobra final */
+  --claro-ink:#0A0A0A;
   --sans:'Inter','Inter Fallback',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--branco);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
-/* reveal ao rolar */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+/* ---------- tipografia ---------- */
+.rotulo{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--cinza-2)}
+h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:0}
+h1{font-size:clamp(38px,5.6vw,72px)}
+h2{font-size:clamp(30px,4.2vw,54px)}
+h3{font-size:19px;letter-spacing:-.02em;line-height:1.25}
+/* max-width em px, nao em ch: o "ch" muda quando a web font chega e o texto
+   re-quebra, deslocando o hero centrado (era o ultimo shift da pagina) */
+.lead{font-size:clamp(15px,1.15vw,17px);color:var(--cinza);line-height:1.7;max-width:490px}
+
+/* ---------- revelacao ao rolar (a base da animacao das referencias) ----------
+   As cinco referencias que o Guilherme mandou usam a mesma receita: nenhuma
+   biblioteca, so IntersectionObserver + transition. O stagger vem de um
+   --i por elemento, aplicado pelo script. */
+.rv{opacity:0;transform:translateY(22px);
+  transition:opacity .8s var(--ease),transform .8s var(--ease);
+  transition-delay:calc(var(--i,0) * 70ms)}
 .rv.in{opacity:1;transform:none}
-
-/* grao de filme, identico ao da home */
-.grao{position:fixed;top:-50%;left:-50%;width:200%;height:200%;pointer-events:none;z-index:1;opacity:.03;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
-@keyframes grao{0%{transform:translate(0,0)}20%{transform:translate(-10%,5%)}40%{transform:translate(-5%,15%)}60%{transform:translate(15%,0)}80%{transform:translate(-15%,0)}100%{transform:translate(5%,0)}}
-.js .grao{animation:grao 1.1s steps(1) infinite}
+/* revelacao por linha do titulo: cada linha sobe de dentro de uma janela */
+.linha-mask{display:block;overflow:hidden}
+.linha-mask>span{display:block;transform:translateY(105%);
+  transition:transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.in .linha-mask>span,.linha-mask.in>span{transform:none}
 
 /* ---------- header ---------- */
-.hdr{position:sticky;top:0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.hdr.scrolled{background:rgba(7,10,20,.82);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.hdr-row{display:flex;align-items:center;justify-content:space-between;height:68px}
-.marca{display:flex;align-items:center;gap:11px;text-decoration:none}
-.simbolo{width:26px;height:33px;background:var(--grad);
-  -webkit-mask:url("/assets/is7-simbolo.webp") no-repeat center / contain;
-          mask:url("/assets/is7-simbolo.webp") no-repeat center / contain}
-.marca b{font-family:var(--serif);font-weight:800;font-size:15.5px;letter-spacing:-.3px}
-.marca span{font-size:11.5px;color:var(--fg-dim);display:block;margin-top:-2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--sans);font-weight:600;
-  border-radius:9999px;text-decoration:none;cursor:pointer;border:0;transition:filter .2s,transform .15s,border-color .2s}
-.btn:active{transform:scale(.98)}
-.btn-p{background:var(--grad);color:#fff;padding:14px 28px;font-size:15px;box-shadow:0 14px 30px -12px rgba(59,108,255,.7)}
-.btn-p:hover{filter:brightness(1.08)}
-.btn-g{background:transparent;color:var(--fg);border:1px solid var(--line-2);padding:13px 26px;font-size:15px}
-.btn-g:hover{border-color:var(--accent-bright)}
-.btn-hdr{padding:10px 20px;font-size:13.5px}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s;
+  border-bottom:1px solid transparent}
+.hdr.rolou{background:rgba(10,10,10,.72);backdrop-filter:blur(16px);border-bottom-color:var(--linha)}
+/* Sobre a dobra final (fundo claro) o header inverte: sem isso vira um
+   retangulo cinza com texto branco ilegivel sobre o claro. */
+.hdr.claro{background:rgba(237,237,237,.8);border-bottom-color:rgba(10,10,10,.1)}
+.hdr.claro .marca,.hdr.claro .nav a:hover{color:var(--claro-ink)}
+.hdr.claro .nav a{color:rgba(10,10,10,.55)}
+.hdr.claro .nav a::after{background:var(--claro-ink)}
+.hdr.claro .btn-claro{background:var(--preto);color:var(--branco)}
+.hdr.claro .btn-claro:hover{background:#1a1a1a}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.marca{font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+.marca i{color:var(--azul);font-style:normal}
+.nav{display:flex;gap:34px}
+.nav a{font-size:13.5px;color:var(--cinza);transition:color .3s;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;
+  background:var(--branco);transition:right .35s var(--ease)}
+.nav a:hover{color:var(--branco)}
+.nav a:hover::after{right:0}
 
-/* =========================================================================
-   DOBRAS 1 e 2 — design que o Guilherme montou fora e mandou pronto
-   ("Abyssal Tech"), portado pra ca sem o Tailwind CDN (runtime de ~300 KB
-   que a propria Tailwind proibe em producao) e com estas correcoes:
-   - no codigo original o iceberg NUNCA aparecia: o container dele ficava
-     ATRAS do fundo opaco das secoes. Aqui as duas dobras sao transparentes
-     e o cenario (gradiente + iceberg + linha d'agua) vive numa camada
-     propria embaixo delas;
-   - a imagem era um link temporario do googleusercontent (expira); virou o
-     assets/iceberg.webp local, ja otimizado e com marca d'agua removida;
-   - mix-blend-mode screen na imagem: o ceu preto dela some no fundo e so o
-     gelo fica, entao ela funde em qualquer ponto do gradiente.
-   ========================================================================= */
-.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
-.eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-bright)}
-.h2{font-family:var(--serif);font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:clamp(28px,3.6vw,46px);margin:14px 0 0}
-.fundo-lead{max-width:560px;margin:18px auto 0;color:var(--fg-muted);font-size:16px}
-.label-tec{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+/* ---------- botoes ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;cursor:pointer;
+  font-size:14px;font-weight:500;padding:13px 24px;border:1px solid transparent;
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .25s var(--ease)}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn-claro{background:var(--branco);color:var(--preto)}
+.btn-claro:hover{background:#fff;transform:translateY(-2px)}
+.btn-linha{border-color:var(--linha-2);color:var(--branco)}
+.btn-linha:hover{border-color:var(--branco);background:rgba(255,255,255,.04)}
+.btn-escuro{background:var(--preto);color:var(--branco)}
+.btn-escuro:hover{transform:translateY(-2px);background:#1a1a1a}
 
-/* ---- cenario das duas dobras (camada de fundo) ---- */
-.cenario{position:absolute;top:0;left:0;right:0;height:200vh;overflow:hidden;pointer-events:none;z-index:0}
-.cenario-bg{position:absolute;inset:0;
-  background:linear-gradient(180deg,#02040a 0%,#010205 78%,var(--bg) 100%)}
-.cenario-bg::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 0%,rgba(59,108,255,.08) 0%,transparent 60%)}
-/* pontilhado sutil so na metade submersa */
-.cenario-bg::after{content:"";position:absolute;left:0;right:0;top:100vh;bottom:0;opacity:.03;
-  background-image:radial-gradient(#ffffff 1px,transparent 1px);background-size:30px 30px}
-/* O iceberg ancora no lado DIREITO (pedido do Guilherme: escrita a esquerda,
-   iceberg a direita), levemente sangrado pra fora da tela, atravessando a
-   fronteira das dobras. */
-/* O iceberg agora e VETOR (SVG desenhado no estilo da referencia: facetado,
-   topo com luz de sol, corpo teal). Fundo 100% transparente: nao existe borda
-   nem retangulo pra esconder, entao a mascara e o blend da versao em foto
-   sairam. O desenho escala sem perder qualidade em qualquer tela. */
-#ice-parallax{position:absolute;left:auto;right:-8vw;width:min(70vw,1000px);height:auto;
-  /* alinha a linha d'agua do DESENHO (y=201 de 646 = 31,1% da altura) com a
-     fronteira das dobras em 100vh */
-  top:calc(100vh - min(70vw,1000px)*.3874);
-  will-change:transform;overflow:visible}
-.linha-agua{position:absolute;top:calc(100vh - 1px);left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(59,108,255,.5),transparent);
-  box-shadow:0 0 20px rgba(59,108,255,.8)}
+/* ---------- 1. HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:130px 0 90px;overflow:hidden}
+/* flex row + wrap com margin:auto = shrink-to-fit centralizado; width:100%
+   devolve o alinhamento a esquerda do modelo */
+.hero .wrap{width:100%}
+/* brilho azul unico, no canto: o toque de cor que o Guilherme pediu */
+.hero-brilho{position:absolute;top:-10%;right:-6%;width:min(760px,80vw);height:min(760px,80vw);
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(59,108,255,.16) 0%,rgba(59,108,255,.05) 38%,transparent 68%);
+  filter:blur(20px)}
+.hero h1{margin:0;max-width:16ch}
+.hero .lead{margin:28px 0 0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+/* dica de rolagem, igual ao modelo: linha fina + texto mono */
+.dica{display:flex;align-items:center;gap:14px;margin-top:76px;color:var(--cinza-2)}
+.dica-linha{width:40px;height:1px;background:var(--linha-2);position:relative;overflow:hidden}
+.dica-linha::after{content:"";position:absolute;inset:0;background:var(--branco);
+  transform:translateX(-100%)}
+@keyframes correr{0%{transform:translateX(-100%)}55%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.js .dica-linha::after{animation:correr 2.6s var(--ease) infinite}
 
-/* ---- dobra 1 ---- */
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 120px;z-index:2}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:6px;
-  border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);color:#fff}
-.badge svg{width:15px;height:15px;stroke:var(--accent-bright);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hero h1{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;
-  font-size:clamp(34px,5.8vw,80px);
-  background:linear-gradient(180deg,#FFFFFF 0%,#a2b1ff 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-/* NAO usar opacity aqui: filho com opacity dentro de background-clip:text
-   vira camada propria e o texto some (o codigo original tinha esse bug e a
-   segunda linha do titulo nunca renderizava). Cor solida com alfa da o mesmo
-   visual sem quebrar o clip. */
-.hero h1 .dim{-webkit-text-fill-color:rgba(162,177,255,.72);color:rgba(162,177,255,.72);font-weight:500}
-.glass{background:rgba(2,4,10,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,.08)}
-.hero-sub{max-width:640px;margin:34px 0 0;padding:22px 26px;border-left:2px solid var(--accent-bright);
-  border-radius:0 14px 14px 0;font-size:clamp(15.5px,1.4vw,18px);color:#c3c5d8;line-height:1.6}
-.hero-sub strong{display:block;margin-top:12px;color:#fff;font-weight:600}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.btn-tec{display:inline-flex;align-items:center;gap:9px;padding:16px 30px;border-radius:6px;cursor:pointer;
-  text-decoration:none;transition:box-shadow .3s,background .3s,border-color .3s}
-.btn-tec svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.btn-tec.p{background:var(--grad);color:#fff;border:1px solid transparent}
-.btn-tec.p:hover{box-shadow:0 0 20px rgba(59,108,255,.3)}
-.btn-tec.g{border:1px solid rgba(255,255,255,.10);color:#fff;background:transparent}
-.btn-tec.g:hover{background:rgba(255,255,255,.05)}
-.mergulhe{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;
-  align-items:center;gap:6px;opacity:.5;color:#fff}
-.mergulhe span{font-family:var(--mono),monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-.mergulhe svg{width:14px;height:14px;stroke:var(--accent-bright);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes quica{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-8px)}}
-.js .mergulhe{animation:quica 1.6s ease-in-out infinite}
+/* ---------- secoes ---------- */
+.sec{padding:120px 0;position:relative}
+.sec-alt{background:var(--preto-2)}
+.sec-topo{max-width:640px}
+.sec-topo h2{margin:18px 0 0}
+.sec-topo .lead{margin:22px 0 0}
 
-/* ---- dobra 2 ---- */
-/* justify flex-start: o titulo "O que ninguem ve..." fica no TOPO da dobra,
-   nao no meio (pedido do Guilherme) */
-.submerso{position:relative;min-height:120vh;padding:90px 0 120px;z-index:2;display:flex;flex-direction:column;justify-content:flex-start}
-/* flex-column + margin:auto encolheria o wrap pro conteudo (mesmo caso do
-   .nodes): sem width:100% o texto largava da posicao errada */
-.submerso .wrap{width:100%}
-.submerso .h2 em{color:var(--accent-bright);font-style:italic;font-weight:400}
-.submerso-lead{max-width:680px;margin:24px auto 0;padding:22px 26px;border-radius:14px;
-  font-size:16.5px;color:#c3c5d8;line-height:1.65}
-/* area dos nos: os itens do caderno ligados por linha em volta do iceberg */
-/* Com o texto a esquerda, os nos nao ficam ABAIXO dele: viram uma coluna
-   absoluta na metade direita da secao, lado a lado com o texto, cobrindo o
-   iceberg da linha d'agua ate o rabo. Os --t dos nos vao so ate ~64% porque
-   dali pra baixo o berg ja afinou e acabou. */
-.nodes{position:absolute;right:0;top:30px;bottom:30px;width:60%}
-.node{position:absolute;top:var(--t);display:flex;align-items:center;gap:14px;color:#fff;white-space:nowrap;
-  transition:transform .3s,text-shadow .3s;
-  /* labels da direita ficam sobre o gelo claro: a sombra garante a leitura */
-  text-shadow:0 1px 10px rgba(2,4,10,.85)}
-/* TODA seta aponta PRO iceberg (correcao pedida pelo Guilherme):
-   esq = label a esquerda do berg, linha sai pela DIREITA do texto e o ponto
-   luminoso fica na ponta que encosta no gelo; dir = espelhado. */
-.node.esq{left:var(--l);text-align:right}
-.node.dir{right:var(--l);flex-direction:row-reverse}
-.node:hover{transform:translateY(-2px);text-shadow:0 0 15px rgba(255,255,255,.5)}
-.ptr{position:relative;width:var(--w,80px);height:1px;background:rgba(59,108,255,.3);transform:rotate(var(--r,0deg));transition:background .3s}
-.node.esq .ptr{transform-origin:left center}
-.node.dir .ptr{transform-origin:right center}
-.node:hover .ptr{background:rgba(59,108,255,.8)}
-.ptr::after{content:"";position:absolute;top:-3px;width:6px;height:6px;border-radius:50%;
-  background:var(--accent-bright);box-shadow:0 0 10px var(--accent-bright)}
-.node.esq .ptr::after{right:0}
-.node.dir .ptr::after{left:0}
-/* setas da dobra 1 (a ponta do iceberg) */
-.hero-tags{position:absolute;inset:0;z-index:2;pointer-events:none}
-/* a luz que segue o mouse sobre o gelo (aprovada na versao anterior, mantida) */
-.ice-luz{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;mix-blend-mode:screen;z-index:1;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,40%),rgba(210,232,255,.30),rgba(120,170,255,.08) 45%,transparent 68%)}
-.submerso:hover .ice-luz{opacity:1}
-/* imagem inline so pro celular (o cenario parallax e desktop) */
-.ice-mob{display:none}
+/* ---------- faixa em marquee (padrao das referencias: krios, revvi) ---------- */
+.faixa{overflow:hidden;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);
+  padding:20px 0;background:var(--preto)}
+.faixa-trilho{display:flex;width:max-content;will-change:transform}
+.faixa-trilho span{display:flex;align-items:center;white-space:nowrap;
+  font-size:clamp(17px,1.8vw,24px);font-weight:600;letter-spacing:-.02em;color:var(--branco)}
+.faixa-trilho i{font-style:normal;color:var(--azul);margin:0 26px;font-weight:400}
+@keyframes desliza{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.js .faixa-trilho{animation:desliza 26s linear infinite}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
 
-@media(max-width:860px){
-  .cenario{display:none}
-  /* sem o cenario, as dobras pintam o proprio fundo */
-  .hero{background:radial-gradient(circle at 50% 0%,rgba(59,108,255,.08) 0%,#02040a 60%);min-height:0;padding:80px 0 90px}
-  .submerso{background:linear-gradient(180deg,#02040a 0%,#010205 70%,var(--bg) 100%);min-height:0;padding:80px 0}
-  .ice-mob{display:block;width:min(86vw,420px);height:auto;margin:34px auto 0}
-  .hero-tags{display:none}
-  .nodes{position:static;width:100%;height:auto;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 4px}
-  .node,.node.esq,.node.dir{position:static;white-space:normal;justify-content:flex-start;text-align:left;flex-direction:row;
-    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px}
-  .node .ptr{display:none}
-  .node::before{content:"";width:6px;height:6px;border-radius:50%;flex-shrink:0;
-    background:var(--accent-bright);box-shadow:0 0 8px var(--accent-bright)}
-  .mergulhe{display:none}
-}
+/* ---------- 2. SEO / AEO / GEO ---------- */
+.geo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.geo{background:var(--carvao);border:1px solid var(--linha);border-radius:14px;
+  padding:30px 28px 32px;position:relative;overflow:hidden;
+  transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.geo:hover{border-color:var(--linha-2);transform:translateY(-4px)}
+/* a sigla gigante e fantasma atras do card: tipografia como textura */
+.geo-sigla{position:absolute;top:-14px;right:-6px;font-size:88px;font-weight:800;
+  letter-spacing:-.05em;color:rgba(255,255,255,.045);pointer-events:none;
+  transition:color .4s var(--ease)}
+.geo:hover .geo-sigla{color:rgba(59,108,255,.14)}
+.geo h3{margin:44px 0 10px}
+.geo p{margin:0;font-size:14px;color:var(--cinza);line-height:1.65}
 
-/* ---------- portfolio empilhado ---------- */
-.port{padding:100px 0 60px;background:var(--bg)}
-.pilha{max-width:760px;margin:60px auto 0}
-.pcard{position:sticky;top:86px;margin-bottom:46px;border-radius:20px;overflow:hidden;
-  border:1px solid var(--line-2);background:var(--surface);
-  box-shadow:0 30px 70px -30px rgba(0,0,0,.85);transform-origin:top center}
-.pbar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--bg-2);border-bottom:1px solid var(--line)}
-.pbar i{width:10px;height:10px;border-radius:50%;display:block}
-.purl{flex:1;background:var(--bg);border-radius:6px;padding:4px 12px;font-size:11px;color:var(--fg-dim);
-  font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pimg{height:min(420px,52vw);overflow:hidden;position:relative}
-.pimg img{width:100%;height:auto}
-.pleg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
-.pleg b{font-family:var(--serif);font-size:15px}
-.pleg span{font-size:12.5px;color:var(--fg-muted)}
-.port-cta{text-align:center;margin-top:8px}
-
-/* ---------- quem faz ---------- */
-.sobre{padding:100px 0;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sobre-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
-.foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;
-  background:linear-gradient(160deg,#0E1426,#0A0F1E);border:1px solid var(--line-2)}
+/* ---------- 3. ESPECIALISTA (a foto) ---------- */
+.sobre-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;
+  align-items:center;margin-top:54px}
+.foto{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+  background:linear-gradient(165deg,#1c1c1c,#0e0e0e);border:1px solid var(--linha);max-width:400px}
 .foto img{width:100%;height:100%;object-fit:cover}
-.foto-slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--fg-dim);font-size:13px;text-align:center;padding:20px}
-.foto-slot .simbolo{width:54px;height:68px;opacity:.5}
-.foto-selo{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(7,10,20,.82);backdrop-filter:blur(8px);
-  border:1px solid var(--line-2);border-radius:14px;padding:12px 16px}
-.foto-selo b{font-family:var(--serif);font-size:14.5px;display:block}
-.foto-selo span{font-size:12px;color:var(--fg-muted)}
-.sobre-nums{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
-.sobre-nums b{font-family:var(--serif);font-size:30px;font-weight:800;color:var(--accent-bright);display:block;line-height:1}
-.sobre-nums span{font-size:12.5px;color:var(--fg-muted)}
-.sobre p{color:var(--fg-muted);font-size:16px;margin:18px 0 0}
-.sobre p b{color:var(--fg)}
-.sobre-cred{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px;
-  background:rgba(59,108,255,.10);border:1px solid rgba(91,140,255,.28);border-radius:9999px;
-  font-size:13.5px;font-weight:600;color:var(--gelo)}
-.sobre-cred svg{width:17px;height:17px;stroke:var(--accent-bright);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.foto-slot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:14px;text-align:center;padding:28px;color:var(--cinza-2)}
+.foto-slot svg{width:34px;height:34px;stroke:var(--cinza-2);fill:none;stroke-width:1.2}
+.foto-slot span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;line-height:1.7}
+.sobre-txt p{margin:0 0 18px;font-size:15.5px;color:var(--cinza);line-height:1.75}
+.sobre-txt p b{color:var(--branco);font-weight:600}
+/* credencial de formacao: autoridade real, com documento por tras */
+.docs{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.cred{display:inline-flex;align-items:center;gap:14px;
+  padding:14px 20px;border:1px solid var(--linha);border-radius:12px;background:var(--carvao)}
+/* o diploma em miniatura, de leve inclinado como um documento sobre a mesa;
+   o clique abre a imagem inteira em outra aba */
+.dip{display:block;width:164px;border-radius:8px;overflow:hidden;
+  border:1px solid var(--linha);transform:rotate(-2deg);
+  transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.dip:hover{transform:rotate(0deg) scale(1.06);border-color:var(--linha-2);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.dip img{width:100%;height:auto;display:block}
+.cred svg{width:26px;height:26px;stroke:var(--azul-claro);fill:none;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.cred b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.cred span{display:block;font-size:12.5px;color:var(--cinza)}
+.sobre-nums{display:flex;gap:36px;flex-wrap:wrap;margin:28px 0 26px;
+  padding-top:26px;border-top:1px solid var(--linha)}
+.sobre-nums div b{display:block;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.sobre-nums div span{font-size:12.5px;color:var(--cinza-2)}
+.link-seta{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:500;
+  padding-bottom:4px;border-bottom:1px solid var(--linha-2);transition:border-color .35s,gap .35s}
+.link-seta:hover{border-color:var(--branco);gap:14px}
+.link-seta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- quiz ---------- */
-.quiz{padding:100px 0;background:var(--bg);position:relative;overflow:hidden}
-.qbox{max-width:620px;margin:46px auto 0;background:var(--surface);border:1px solid var(--line-2);
-  border-radius:24px;padding:34px;position:relative;z-index:2;box-shadow:0 40px 90px -40px rgba(0,0,0,.8)}
-.qprog{display:flex;gap:7px;margin-bottom:26px}
-.qprog i{height:4px;flex:1;border-radius:9999px;background:var(--line-2);transition:background .3s}
-.qprog i.on{background:var(--accent-bright)}
-.qpergunta{font-family:var(--serif);font-weight:800;font-size:21px;letter-spacing:-.3px;margin:0 0 20px;min-height:56px}
-.qops{display:flex;flex-direction:column;gap:11px}
-.qop{text-align:left;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
-  font-family:var(--sans);font-size:15px;color:var(--fg);cursor:pointer;
-  transition:border-color .2s,background .2s,transform .15s;display:flex;align-items:center;gap:12px}
-.qop:hover{border-color:var(--accent-bright);background:#111A33}
-.qop:active{transform:scale(.99)}
-.qop i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-.qvoltar{margin-top:18px;background:none;border:0;color:var(--fg-dim);font-size:13px;cursor:pointer;padding:6px 2px;font-family:var(--sans)}
-.qvoltar:hover{color:var(--fg-muted)}
-.qfinal{text-align:center;display:none}
+/* ---------- 4. O QUE EU FAÇO ---------- */
+.faco-topo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.servicos{display:grid;grid-template-columns:repeat(4,1fr);margin-top:54px;
+  border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:var(--carvao)}
+.serv{padding:34px 30px 36px;border-right:1px solid var(--linha);position:relative;
+  transition:background .4s var(--ease)}
+.serv:last-child{border-right:0}
+.serv:hover{background:var(--carvao-2)}
+.serv .seta{width:15px;height:15px;stroke:var(--cinza-2);fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s var(--ease),transform .35s var(--ease)}
+.serv:hover .seta{stroke:var(--azul-claro);transform:translate(3px,-3px)}
+.serv h3{margin:26px 0 10px}
+.serv p{margin:0;font-size:14px;color:var(--cinza);line-height:1.65}
+
+/* ---------- 5. PROJETOS ---------- */
+.proj-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.projetos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.proj{border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:var(--carvao);
+  transition:border-color .4s var(--ease),transform .4s var(--ease)}
+.proj:hover{border-color:var(--linha-2);transform:translateY(-5px)}
+.proj-img{aspect-ratio:16/11;overflow:hidden;background:#141414;position:relative}
+.proj-img img{width:100%;height:auto;transition:transform 5.5s linear}
+/* o print inteiro rola no hover: mostra o site do cliente, nao so a dobra */
+@media(hover:hover){.proj:hover .proj-img img{transform:translateY(calc(-100% + 232px))}}
+.proj-corpo{padding:22px 22px 24px}
+.proj-corpo h3{margin:10px 0 8px;font-size:17px}
+.proj-corpo p{margin:0 0 16px;font-size:13.5px;color:var(--cinza);line-height:1.6}
+
+/* ---------- 6. PROCESSO ---------- */
+.proc-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
+.passos{display:flex;flex-direction:column}
+.passo{display:grid;grid-template-columns:44px minmax(0,190px) 1fr;gap:20px;align-items:start;
+  padding:26px 0;border-top:1px solid var(--linha);transition:padding-left .4s var(--ease)}
+.passo:last-child{border-bottom:1px solid var(--linha)}
+.passo:hover{padding-left:10px}
+.passo i{font-family:var(--mono);font-size:11px;font-style:normal;color:var(--cinza-2);
+  letter-spacing:.1em;padding-top:3px;transition:color .35s}
+.passo:hover i{color:var(--azul-claro)}
+.passo h3{font-size:17px}
+.passo p{margin:0;font-size:14px;color:var(--cinza);line-height:1.65}
+
+/* ---------- 7. FECHAMENTO CLARO (inversao, como no modelo) ---------- */
+.final{background:var(--claro);color:var(--claro-ink);padding:120px 0}
+.final .rotulo{color:rgba(10,10,10,.42)}
+/* max-width em ch com <br/> dentro criava uma terceira linha orfa ("altura"
+   sozinha); sem limite, o <br/> comanda a quebra como no modelo */
+.final h2{margin:20px 0 0;color:var(--claro-ink)}
+.final-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:40px}
+.final-nota{font-size:13.5px;color:rgba(10,10,10,.5)}
+/* o quiz vive aqui: o Guilherme nao quer formulario, quer 4 toques ate o zap */
+.quiz{margin-top:52px;background:#fff;border:1px solid rgba(10,10,10,.1);border-radius:16px;
+  padding:32px 30px 34px;max-width:620px;box-shadow:0 24px 60px -30px rgba(0,0,0,.25)}
+.qprog{display:flex;gap:6px;margin-bottom:24px}
+.qprog i{height:3px;flex:1;border-radius:9999px;background:rgba(10,10,10,.1);transition:background .4s}
+.qprog i.on{background:var(--azul)}
+.qpergunta{font-size:20px;font-weight:700;letter-spacing:-.025em;margin:0 0 20px;min-height:52px;color:var(--claro-ink)}
+.qops{display:flex;flex-direction:column;gap:9px}
+.qop{text-align:left;background:#F6F6F6;border:1px solid rgba(10,10,10,.08);border-radius:11px;
+  padding:15px 17px;font-family:var(--sans);font-size:14.5px;color:var(--claro-ink);cursor:pointer;
+  display:flex;align-items:center;gap:12px;transition:background .3s,border-color .3s,transform .2s}
+.qop:hover{background:#fff;border-color:var(--azul);transform:translateX(3px)}
+.qop i{width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(10,10,10,.2);flex-shrink:0}
+.qvoltar{margin-top:16px;background:none;border:0;color:rgba(10,10,10,.45);font-size:13px;
+  cursor:pointer;padding:6px 2px;font-family:var(--sans)}
+.qvoltar:hover{color:var(--claro-ink)}
+.qfinal{display:none}
 .qfinal.on{display:block}
-.qfinal .check{width:60px;height:60px;border-radius:50%;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.4);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
-.qfinal .check svg{width:28px;height:28px;stroke:var(--wa);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.qresumo{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0 24px;text-align:left;font-size:13.5px;color:var(--fg-muted)}
-.qresumo b{color:var(--fg)}
-.btn-wa{background:var(--wa);color:#04210F;padding:16px 30px;font-size:15.5px;font-weight:700;width:100%}
-.btn-wa:hover{filter:brightness(1.06)}
-
-/* ---------- faq ---------- */
-.faq{padding:90px 0;background:var(--bg-2);border-top:1px solid var(--line)}
-.faq-lista{max-width:680px;margin:40px auto 0;display:flex;flex-direction:column;gap:12px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-details[open]{border-color:rgba(91,140,255,.4)}
-summary{list-style:none;cursor:pointer;padding:19px 22px;font-family:var(--serif);font-weight:700;font-size:15.5px;
-  display:flex;align-items:center;justify-content:space-between;gap:14px}
-summary::-webkit-details-marker{display:none}
-summary svg{width:18px;height:18px;stroke:var(--accent-bright);fill:none;stroke-width:2.4;stroke-linecap:round;flex-shrink:0;transition:transform .3s}
-details[open] summary svg{transform:rotate(45deg)}
-details p{margin:0;padding:0 22px 20px;font-size:14.5px;color:var(--fg-muted)}
-
-/* ---------- cta final ---------- */
-.final{padding:110px 0;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
-.final .h2{font-size:clamp(30px,4.4vw,54px)}
-.final p{color:var(--fg-muted);max-width:480px;margin:20px auto 0;font-size:16.5px}
+.qcheck{width:52px;height:52px;border-radius:50%;background:rgba(37,211,102,.12);
+  display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.qcheck svg{width:25px;height:25px;stroke:#12A150;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.qresumo{background:#F6F6F6;border-radius:11px;padding:16px 18px;margin:18px 0 22px;
+  font-size:13.5px;color:rgba(10,10,10,.6);line-height:1.8}
+.qresumo b{color:var(--claro-ink)}
+.btn-wa{background:#12A150;color:#fff;width:100%;justify-content:center;padding:16px 28px;
+  font-size:15px;font-weight:600;border:0}
+.btn-wa:hover{background:#0E8B44;transform:translateY(-2px)}
 
 /* ---------- rodape ---------- */
-.rodape{border-top:1px solid var(--line);padding:34px 0;background:var(--bg)}
+.rodape{background:var(--preto);border-top:1px solid var(--linha);padding:32px 0}
 .rodape .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.rodape p{margin:0;font-size:12.5px;color:var(--fg-dim)}
-.rodape a{color:var(--fg-muted);text-decoration:none}
-.rodape a:hover{color:var(--accent-bright)}
+.rodape p{margin:0;font-size:12.5px;color:var(--cinza-2)}
+.rodape a{color:var(--cinza);transition:color .3s}
+.rodape a:hover{color:var(--branco)}
 
-/* fab whatsapp */
-.fab{position:fixed;right:20px;bottom:20px;z-index:80;width:56px;height:56px;border-radius:9999px;background:var(--wa);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.55);transition:transform .25s}
-.fab:hover{transform:scale(1.07)}
+/* fab do whatsapp */
+.fab{position:fixed;right:22px;bottom:22px;z-index:70;width:54px;height:54px;border-radius:9999px;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 34px -12px rgba(37,211,102,.6);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}
 
-/* banner de cookie desce pro rodape (nao ha FAB da home aqui em cima dele) */
-body .is7-cookie{bottom:12px;left:12px;right:12px;max-width:390px;padding:15px 17px;border-radius:14px}
+/* banner de cookie no rodape (nao ha FAB da home aqui em cima dele) */
+body .is7-cookie{bottom:12px;left:12px;right:96px;max-width:400px;padding:15px 17px;border-radius:14px}
 body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
-@media(max-width:600px){body .is7-cookie{right:86px;max-width:none}}
 
 /* ---------- responsivo ---------- */
-@media(max-width:860px){
-  .sobre-grid{grid-template-columns:1fr;gap:34px}
-  .foto{max-width:340px;margin:0 auto}
-  .hero{min-height:0;padding:56px 0 130px}
-  .pcard{top:76px}
+@media(max-width:960px){
+  .sobre-grid,.proc-grid,.faco-topo{grid-template-columns:1fr;gap:34px}
+  .geo-grid{grid-template-columns:1fr}
+  .servicos{grid-template-columns:repeat(2,1fr)}
+  .foto{max-width:100%}
+  .servicos{grid-template-columns:1fr}
+  .serv{border-right:0;border-bottom:1px solid var(--linha)}
+  .serv:last-child{border-bottom:0}
+  .projetos{grid-template-columns:1fr}
 }
-@media(max-width:560px){
-  .hero h1{font-size:clamp(36px,11vw,44px)}
-  .qbox{padding:24px 18px}
-  .hero-ctas .btn-tec{width:100%;justify-content:center}
-  .pimg{height:56vw}
-  /* header apertado em 390px: some o subtitulo e o botao encolhe.
-     Seletor aninhado de proposito: .marca span pegaria tambem o span
-     externo que embrulha o nome e apagaria a marca inteira. */
-  .marca span span{display:none}
-  .marca b{font-size:14px}
-  .btn-hdr{padding:9px 14px;font-size:12.5px}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .sec,.final{padding:80px 0}
+  .hero{min-height:0;padding:118px 0 70px}
+  .nav{display:none}
+  /* em 390px o selo completo quebra em duas linhas e o botao do header come
+     metade da barra: encolhe os dois e corta o sufixo do selo */
+  .selo{font-size:9.5px;padding:6px 12px;gap:7px}
+  .selo .sufixo{display:none}
+  .hdr .btn-claro{padding:10px 16px;font-size:12.5px}
+  .marca{font-size:11.5px}
+  .passo{grid-template-columns:34px 1fr;gap:12px}
+  .passo p{grid-column:2}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .quiz{padding:24px 20px 26px}
+  body .is7-cookie{right:12px;max-width:none}
 }
+/* ---------- cursor customizado (desktop com mouse) ----------
+   Detalhe das referencias premium: um ponto que segue o cursor e um anel com
+   atraso que cresce sobre qualquer coisa clicavel. O script so ativa (e so
+   esconde o cursor nativo) quando ha mouse fino e sem reduced-motion. */
+.tem-cursor, .tem-cursor a, .tem-cursor button{cursor:none}
+.cur-ponto,.cur-anel{position:fixed;top:0;left:0;pointer-events:none;z-index:99;
+  border-radius:50%;transform:translate(-50%,-50%)}
+.cur-ponto{width:6px;height:6px;background:var(--branco)}
+.cur-anel{width:34px;height:34px;border:1px solid rgba(255,255,255,.35);
+  transition:width .3s var(--ease),height .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease)}
+.cur-anel.ativo{width:58px;height:58px;border-color:var(--azul-claro);background:rgba(59,108,255,.08)}
+/* na dobra clara o ponto branco sumiria no fundo claro */
+.cur-ponto.escuro{background:var(--claro-ink)}
+.cur-anel.escuro{border-color:rgba(10,10,10,.4)}
 
-/* ---------- menos movimento ---------- */
 @media(prefers-reduced-motion:reduce){
-  *{animation:none !important;transition-duration:.01ms !important}
+  *{animation:none!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
+  .linha-mask>span{transform:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
-<div class="grao" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-row">
-    <!-- so logo e nome, sem botao e sem subtitulo (pedido do Guilherme) -->
-    <a class="marca" href="#topo" aria-label="Guilherme Llanos, IS7">
-      <span class="simbolo" role="img" aria-label="Símbolo IS7"></span>
-      <span><b>Guilherme Llanos</b></span>
-    </a>
+    <a class="marca" href="#topo">Guilherme<i>.</i></a>
+    <nav class="nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#processo">Processo</a>
+    </nav>
+    <!-- pedido do Guilherme: sem botao "Vamos conversar" no header;
+         o unico caminho de contato e o WhatsApp (FAB + dobra final) -->
   </div>
 </header>
 
 <main id="topo">
 
-  <!-- Cenario das dobras 1 e 2: gradiente + iceberg + linha d'agua numa
-       camada propria, ATRAS do conteudo. No codigo original essa camada
-       ficava embaixo de secoes com fundo opaco e o iceberg nunca aparecia. -->
-  <div class="cenario" aria-hidden="true">
-    <div class="cenario-bg"></div>
-    <!-- Iceberg vetorial, estilo da referencia do Guilherme: facetado como um
-         desenho, topo iluminado por sol, corpo teal afundando no escuro.
-         A arte vive em <g id="berg-art"> e e reaproveitada no mobile via <use>. -->
-    <svg id="ice-parallax" viewBox="0 0 520 646" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="gSolA" x1="0" y1="0" x2=".7" y2="1">
-          <stop offset="0" stop-color="#FFF3C4"/><stop offset=".55" stop-color="#EFC964"/><stop offset="1" stop-color="#D9A63F"/>
-        </linearGradient>
-        <linearGradient id="gSolB" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#F5DFA0"/><stop offset="1" stop-color="#C08F35"/>
-        </linearGradient>
-        <linearGradient id="gGeloSombra" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#D5E2F7"/><stop offset="1" stop-color="#8FA9DC"/>
-        </linearGradient>
-        <linearGradient id="gGeloSombra2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#9FB4DF"/><stop offset="1" stop-color="#64749F"/>
-        </linearGradient>
-        <linearGradient id="gCorpo" x1=".5" y1="0" x2=".5" y2="1">
-          <stop offset="0" stop-color="#3E8FA8"/><stop offset=".45" stop-color="#1E5570"/><stop offset="1" stop-color="#0A2334"/>
-        </linearGradient>
-        <linearGradient id="gCorpoClaro" x1="0" y1="0" x2=".6" y2="1">
-          <stop offset="0" stop-color="#7CC7D8"/><stop offset="1" stop-color="#2E7690"/>
-        </linearGradient>
-        <linearGradient id="gCorpoEscuro" x1=".5" y1="0" x2=".5" y2="1">
-          <stop offset="0" stop-color="#16405A"/><stop offset="1" stop-color="#071A28"/>
-        </linearGradient>
-        <linearGradient id="gAgua" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#8FD4E8" stop-opacity="0"/><stop offset=".5" stop-color="#8FD4E8" stop-opacity=".75"/><stop offset="1" stop-color="#8FD4E8" stop-opacity="0"/>
-        </linearGradient>
-        <radialGradient id="gBrilho" cx=".5" cy=".35" r=".65">
-          <stop offset="0" stop-color="#2E7A96" stop-opacity=".38"/><stop offset="1" stop-color="#2E7A96" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <g id="berg-art">
-        <!-- halo submerso -->
-        <ellipse cx="272" cy="360" rx="205" ry="200" fill="url(#gBrilho)"/>
-        <!-- feixes de luz descendo da superficie -->
-        <polygon points="196,206 236,206 172,470 128,470" fill="#BFE8F5" opacity=".05"/>
-        <polygon points="300,206 330,206 372,430 332,430" fill="#BFE8F5" opacity=".04"/>
-        <!-- ================= corpo submerso (facetado) ================= -->
-        <polygon points="140,203 410,203 432,255 405,320 418,362 378,442 328,522 284,592 258,638 232,560 214,498 186,420 150,340 122,262" fill="url(#gCorpo)"/>
-        <polygon points="140,203 258,203 244,300 196,352 150,340 122,262" fill="url(#gCorpoClaro)" opacity=".55"/>
-        <polygon points="258,203 410,203 432,255 405,320 340,330 288,282 244,300" fill="url(#gCorpoClaro)" opacity=".35"/>
-        <polygon points="196,352 244,300 288,282 340,330 322,412 262,462 214,430 186,420 150,340" fill="url(#gCorpo)" opacity=".85"/>
-        <polygon points="405,320 418,362 378,442 340,470 322,412 340,330" fill="url(#gCorpoEscuro)" opacity=".9"/>
-        <polygon points="150,340 186,420 214,498 232,560 214,430" fill="url(#gCorpoEscuro)" opacity=".85"/>
-        <polygon points="322,412 340,470 328,522 284,592 258,638 232,560 262,462" fill="url(#gCorpoEscuro)"/>
-        <polygon points="214,430 262,462 232,560" fill="#0E2B3F" opacity=".8"/>
-        <polygon points="288,282 340,330 322,412 262,462 244,300" fill="#2E7690" opacity=".35"/>
-        <!-- rachaduras de gelo -->
-        <polyline points="244,300 262,462 258,638" fill="none" stroke="#9FE0EE" stroke-width="1.4" opacity=".22"/>
-        <polyline points="150,340 214,430 232,560" fill="none" stroke="#9FE0EE" stroke-width="1.2" opacity=".16"/>
-        <polyline points="405,320 340,330 322,412" fill="none" stroke="#9FE0EE" stroke-width="1.2" opacity=".18"/>
-        <polyline points="140,203 244,300 288,282 410,203" fill="none" stroke="#BFE8F5" stroke-width="1.4" opacity=".28"/>
-        <!-- ================= linha d'agua ================= -->
-        <rect x="30" y="197" width="460" height="6" fill="url(#gAgua)" opacity=".8"/>
-        <rect x="60" y="199" width="400" height="1.4" fill="#DFF4FB" opacity=".55"/>
-        <!-- ================= pico acima da agua ================= -->
-        <!-- faces iluminadas pelo sol (esquerda) -->
-        <polygon points="258,52 222,92 258,132" fill="url(#gSolA)"/>
-        <polygon points="222,92 205,122 258,132" fill="url(#gSolB)"/>
-        <polygon points="205,122 172,140 232,172 258,132" fill="url(#gSolA)" opacity=".92"/>
-        <polygon points="172,140 150,166 128,199 232,199 232,172" fill="#F2E3B2"/>
-        <polygon points="258,52 258,132 282,120" fill="#FFF7D6"/>
-        <!-- faces na sombra (direita, gelo azul) -->
-        <polygon points="258,52 282,120 298,102" fill="url(#gGeloSombra)"/>
-        <polygon points="258,132 282,120 296,162" fill="#A9BEE6"/>
-        <polygon points="298,102 340,128 296,162 282,120" fill="url(#gGeloSombra)"/>
-        <polygon points="340,128 376,158 320,192 296,162" fill="url(#gGeloSombra2)"/>
-        <polygon points="376,158 415,199 300,199 320,192" fill="#66799E"/>
-        <polygon points="232,172 232,199 300,199 320,192 296,162 258,132" fill="#B9CBEB"/>
-        <!-- contato com a agua -->
-        <rect x="128" y="196" width="287" height="4" fill="#7FB6CF" opacity=".5"/>
-      </g>
-    </svg>
-    <div class="linha-agua"></div>
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero">
+    <div class="hero-brilho" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative;z-index:2">
+      <!-- uma linha-mask POR LINHA VISUAL: se o texto quebrar dentro de uma
+           mascara, a animacao sobe as duas linhas juntas e o efeito se perde.
+           A tag com o nome saiu a pedido do Guilherme: a pagina abre direto
+           na promessa. -->
+      <h1 id="h1-hero">
+        <span class="linha-mask"><span style="--i:0">Transmita</span></span>
+        <span class="linha-mask"><span style="--i:1">uma imagem</span></span>
+        <span class="linha-mask"><span style="--i:2">de qualidade.</span></span>
+        <span class="linha-mask"><span style="--i:3">Atraia mais.</span></span>
+        <span class="linha-mask"><span style="--i:4">Venda mais.</span></span>
+      </h1>
+
+      <p class="lead rv" style="--i:6">
+        Eu crio sites e landing pages únicos para negócios que entenderam que
+        presença digital não é decoração. É parte da venda.
+      </p>
+
+      <div class="hero-ctas rv" style="--i:7">
+        <a class="btn btn-claro" href="#conversar">Quero um site que venda
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="btn btn-linha" href="#projetos">Ver projetos
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="dica rv" style="--i:8">
+        <span class="dica-linha" aria-hidden="true"></span>
+        <span class="rotulo">Role pra ver como eu trabalho</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ faixa em movimento: os servicos passando ============ -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho">
+      <span>Landing pages<i>/</i>Páginas de vendas<i>/</i>Sites institucionais<i>/</i>E-commerce<i>/</i>SEO<i>/</i>AEO<i>/</i>GEO<i>/</i></span><span>Landing pages<i>/</i>Páginas de vendas<i>/</i>Sites institucionais<i>/</i>E-commerce<i>/</i>SEO<i>/</i>AEO<i>/</i>GEO<i>/</i></span>
+    </div>
   </div>
 
-  <!-- ============ DOBRA 1: acima da linha d'agua ============ -->
-  <section class="hero">
-    <div class="wrap" style="position:relative;z-index:2">
-      <h1 class="rv">Transmita uma imagem de qualidade.<br/><span class="dim">Atraia mais. Venda mais.</span></h1>
-      <div class="hero-sub glass rv">
-        Entregamos o que todos esperam: design estonteante, copy persuasiva e uma estética premium.
-        <strong>Não apenas bonito, mas construído para converter.</strong>
-      </div>
-      <div class="hero-ctas rv">
-        <a class="btn-tec p label-tec" href="#quiz">Iniciar projeto
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn-tec g label-tec" href="#portfolio">Ver portfólio
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      </div>
-    </div>
-    <!-- o que todo mundo sabe sobre criacao de site: setas puxando a PONTA
-         do iceberg, que aparece no fim desta dobra -->
-    <div class="hero-tags" aria-hidden="true">
-      <div class="node esq rv" style="--t:70%;--l:47%;--w:130px;--r:14deg"><span class="label-tec">Escrita bonita</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:79%;--l:51%;--w:120px;--r:8deg"><span class="label-tec">Copy persuasiva</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:88%;--l:55%;--w:110px;--r:2deg"><span class="label-tec">Design bonito</span><i class="ptr"></i></div>
-    </div>
-    <div class="mergulhe" aria-hidden="true">
-      <span>Mergulhe</span>
-      <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-    </div>
-  </section>
-
-  <!-- ============ DOBRA 2: abaixo da linha d'agua ============ -->
-  <section class="submerso" id="profundo">
-    <div class="ice-luz" id="ice-luz" aria-hidden="true"></div>
-    <!-- texto a esquerda, como na dobra 1; o iceberg ocupa a direita -->
-    <div class="wrap" style="position:relative;z-index:2">
-      <div style="max-width:560px">
-        <span class="eyebrow rv label-tec">A parte que ninguém vê</span>
-        <h2 class="h2 rv">O que ninguém vê, mas que faz <em>toda a diferença.</em></h2>
-        <p class="submerso-lead glass rv" style="border-radius:14px;margin-left:0">Projetos 100% personalizados, sem templates prontos. Sob a superfície de um design deslumbrante roda uma máquina de engenharia de conversão.</p>
-      </div>
-      <svg class="ice-mob rv" viewBox="0 0 520 646" aria-hidden="true"><use href="#berg-art"/></svg>
-    </div>
-    <!-- Com o iceberg a direita, a coluna "esq" fica no meio da tela apontando
-         pra ele, e a "dir" cola na borda direita. Os --l acompanham o formato
-         do berg: largo em cima, afunilando embaixo — por isso os de baixo da
-         coluna esq avancam mais pro centro. -->
-    <div class="nodes">
-      <div class="node esq rv" style="--t:4%;--l:2%;--w:90px;--r:10deg"><span class="label-tec">Mapa de calor</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:15%;--l:6%;--w:75px;--r:4deg"><span class="label-tec">Back-end</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:26%;--l:3%;--w:105px;--r:-3deg"><span class="label-tec">Viés cognitivo</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:37%;--l:9%;--w:85px;--r:-10deg"><span class="label-tec">Empilhamento<br/>de crenças</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:48%;--l:15%;--w:110px;--r:-18deg"><span class="label-tec">Neuromarketing</span><i class="ptr"></i></div>
-      <div class="node esq rv" style="--t:59%;--l:21%;--w:115px;--r:-26deg"><span class="label-tec">Psicologia<br/>das cores</span><i class="ptr"></i></div>
-      <div class="node dir rv" style="--t:9%;--l:4%;--w:70px;--r:-8deg"><span class="label-tec">Modelagem 3D</span><i class="ptr"></i></div>
-      <div class="node dir rv" style="--t:20%;--l:6%;--w:60px;--r:0deg"><span class="label-tec">Animações</span><i class="ptr"></i></div>
-      <div class="node dir rv" style="--t:31%;--l:3%;--w:80px;--r:6deg"><span class="label-tec">Análise de dados</span><i class="ptr"></i></div>
-      <div class="node dir rv" style="--t:42%;--l:6%;--w:80px;--r:14deg"><span class="label-tec">Funil de vendas</span><i class="ptr"></i></div>
-      <div class="node dir rv" style="--t:53%;--l:11%;--w:90px;--r:22deg"><span class="label-tec">Identidade visual</span><i class="ptr"></i></div>
-      <div class="node dir rv" style="--t:64%;--l:17%;--w:80px;--r:30deg"><span class="label-tec">Gatilhos mentais</span><i class="ptr"></i></div>
-    </div>
-  </section>
-
-  <!-- ============ DOBRA 3: portfolio que empilha no scroll ============ -->
-  <section class="port" id="portfolio">
-    <div class="wrap" style="text-align:center">
-      <span class="eyebrow rv">Projetos reais</span>
-      <h2 class="h2 rv">Sites que já estão vendendo por aí</h2>
-    </div>
-    <div class="wrap"><div class="pilha" id="pilha">
-
-      <article class="pcard">
-        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">neosorrisocuritiba.com.br</span></div>
-        <div class="pimg"><img src="assets/portfolio/card/neo-sorriso-curitiba.webp" alt="Site da Neo Sorriso, odontologia em Curitiba" loading="lazy" width="720" height="405"/></div>
-        <div class="pleg"><b>Neo Sorriso</b><span>Odontologia, Curitiba</span></div>
-      </article>
-
-      <article class="pcard">
-        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">fabiguinchocampinas.com.br</span></div>
-        <div class="pimg"><img src="assets/portfolio/card/fabiguinhocampinas.webp" alt="Site da Fabi Guincho, guincho 24h em Campinas" loading="lazy" width="720" height="405"/></div>
-        <div class="pleg"><b>Fabi Guincho</b><span>Guincho 24h, Campinas</span></div>
-      </article>
-
-      <article class="pcard">
-        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">mkvinhos.com.br</span></div>
-        <div class="pimg"><img src="assets/portfolio/card/mk-vinhos.webp" alt="Loja virtual da MK Vinhos" loading="lazy" width="720" height="405"/></div>
-        <div class="pleg"><b>MK Vinhos</b><span>Loja virtual, Curitiba</span></div>
-      </article>
-
-      <article class="pcard">
-        <div class="pbar"><i style="background:#FF5F57"></i><i style="background:#FFBD2E"></i><i style="background:#28CA42"></i><span class="purl">Esmalteria da Rê</span></div>
-        <div class="pimg"><img src="assets/portfolio/card/esmalteria-da-re.webp" alt="Site da Esmalteria da Rê" loading="lazy" width="720" height="405"/></div>
-        <div class="pleg"><b>Esmalteria da Rê</b><span>Estética, Campinas</span></div>
-      </article>
-
-    </div></div>
-    <div class="port-cta rv">
-      <a class="btn btn-g" href="https://is7mkt.com.br/portfolio" target="_blank" rel="noopener">Ver o portfólio completo</a>
-    </div>
-  </section>
-
-  <!-- ============ DOBRA 4: quem faz ============ -->
-  <section class="sobre">
-    <div class="wrap sobre-grid">
-      <div class="foto rv">
-        <!-- FOTO: colocar assets/guilherme/perfil.webp (retrato 4:5). Enquanto
-             nao existe, o slot abaixo aparece no lugar. -->
-        <img src="assets/guilherme/perfil.webp" alt="Guilherme Llanos" loading="lazy" id="foto-guilherme"/>
-        <div class="foto-slot" id="foto-slot" style="display:none">
-          <span class="simbolo"></span>
-          <span>Sua foto entra aqui<br/>(retrato vertical, fundo escuro)</span>
-        </div>
-        <div class="foto-selo">
-          <b>Guilherme Llanos</b>
-          <span>Criador de sites, Curitiba PR</span>
-        </div>
-      </div>
-      <div>
-        <span class="eyebrow rv">Quem faz</span>
-        <h2 class="h2 rv">Sem agência gigante.<br/>Você fala direto com quem constrói.</h2>
-        <p class="rv">Sou o Guilherme, fundador da <b>IS7 Marketing Digital</b>. Há 5 anos crio sites e presença no Google para negócios que precisam ser encontrados: guincho, odontologia, estética, food truck, moda, advocacia.</p>
-        <p class="rv">Cada projeto que entrego passa pela minha mão, do primeiro rascunho ao site no ar. <b>Sem intermediário, sem fila de atendimento</b>, e com uma obsessão: seu site tem que pagar o próprio investimento.</p>
-        <p class="rv sobre-cred">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-          Graduado pela UniCuritiba
+  <!-- ============ 2. ENCONTRADO NO GOOGLE E NAS IAs ============ -->
+  <section class="sec sec-alt" id="busca">
+    <div class="wrap">
+      <div class="sec-topo">
+        <span class="rotulo rv">Onde seu cliente procura, seu site aparece</span>
+        <h2 class="rv" style="--i:1">Pronto pro Google.<br/>E pronto pras IAs.</h2>
+        <p class="lead rv" style="--i:2">
+          Hoje seu cliente não pesquisa só no Google: ele pergunta pro ChatGPT,
+          pro Gemini, pra Alexa. Todo site que eu entrego sai estruturado para
+          ser encontrado nos dois mundos.
         </p>
-        <div class="sobre-nums rv">
-          <div><b>+100</b><span>projetos entregues</span></div>
-          <div><b>5.0</b><span>28 avaliações no Google</span></div>
-          <div><b>95+</b><span>nota de velocidade</span></div>
+      </div>
+
+      <div class="geo-grid">
+        <article class="geo rv" style="--i:0">
+          <span class="geo-sigla">SEO</span>
+          <h3>Busca do Google</h3>
+          <p>Estrutura técnica, velocidade e conteúdo organizados para o Google
+          entender e mostrar o seu site pra quem procura o seu serviço.</p>
+        </article>
+        <article class="geo rv" style="--i:1">
+          <span class="geo-sigla">AEO</span>
+          <h3>Motores de resposta</h3>
+          <p>Informação clara e direta para assistentes de busca responderem
+          perguntas do seu cliente usando o conteúdo do seu site.</p>
+        </article>
+        <article class="geo rv" style="--i:2">
+          <span class="geo-sigla">GEO</span>
+          <h3>IAs generativas</h3>
+          <p>Dados estruturados e sinais que ajudam ChatGPT, Gemini e outras
+          IAs a citarem o seu negócio quando alguém pede uma indicação.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. QUEM FAZ (a foto) ============ -->
+  <section class="sec" id="sobre">
+    <div class="wrap">
+      <div class="sec-topo">
+        <span class="rotulo rv">Por trás dos projetos</span>
+        <h2 class="rv" style="--i:1">Um especialista, não<br/>uma linha de produção.</h2>
+      </div>
+
+      <div class="sobre-grid">
+        <div class="foto rv">
+          <!-- A foto entra em assets/guilherme/perfil.webp (retrato 4:5).
+               Enquanto nao existe, o slot abaixo aparece no lugar. -->
+          <img src="assets/guilherme/perfil.webp" alt="Guilherme Llanos" id="foto-guilherme"/>
+          <div class="foto-slot" id="foto-slot" style="display:none">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Sua foto profissional<br/>entra aqui</span>
+          </div>
+        </div>
+
+        <div class="sobre-txt rv" style="--i:1">
+          <p>Sou o <b>Guilherme Llanos</b>, formado em Marketing, com 5 anos de
+          experiência em marketing e vendas. Aprendi que um site bonito chama
+          atenção. Mas é a estratégia que transforma atenção em oportunidade.</p>
+
+          <p>Cada projeto é único, <b>sem template pronto e sem solução genérica</b>.
+          A estrutura é criada para encaixar na etapa certa do seu funil, do
+          primeiro clique ao contato.</p>
+
+          <!-- formacao real, confirmada pelo diploma. A imagem em
+               assets/guilherme/diploma.webp e a pagina 1 do PDF com RG,
+               data de nascimento e codigo de validacao REMOVIDOS na propria
+               imagem: dado pessoal nunca entra no site, nem escondido. -->
+          <div class="docs rv">
+            <div class="cred">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              <div>
+                <b>Formação em Marketing</b>
+                <span>Centro Universitário Curitiba</span>
+              </div>
+            </div>
+            <a class="dip" href="assets/guilherme/diploma.webp" target="_blank" rel="noopener" title="Abrir o diploma">
+              <img src="assets/guilherme/diploma.webp" alt="Diploma de Tecnólogo em Marketing do Centro Universitário Curitiba" loading="lazy" width="1600" height="1131"/>
+            </a>
+          </div>
+
+          <div class="sobre-nums">
+            <div><b><span data-conta="100" data-prefixo="+">+100</span></b><span>projetos entregues</span></div>
+            <div><b><span data-conta="5" data-sufixo=" anos">5 anos</span></b><span>de mercado</span></div>
+          </div>
+
+          <a class="link-seta" href="#conversar">Vamos falar sobre seu projeto
+            <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ DOBRA 5: quiz ============ -->
-  <section class="quiz" id="quiz">
-    <div class="glow" style="width:460px;height:460px;background:rgba(59,108,255,.16);top:-140px;left:50%;transform:translateX(-50%)"></div>
-    <div class="wrap" style="text-align:center;position:relative;z-index:2">
-      <span class="eyebrow rv">Diagnóstico gratuito</span>
-      <h2 class="h2 rv">4 respostas e eu te digo<br/>o que o seu negócio precisa</h2>
-      <p class="fundo-lead rv" style="margin-top:16px">Sem formulário, sem e-mail, sem enrolação. Você responde e a conversa já começa no WhatsApp.</p>
-    </div>
-    <div class="qbox rv" id="qbox">
-      <div class="qprog" id="qprog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-      <div id="qpasso">
-        <h3 class="qpergunta" id="qtitulo"></h3>
-        <div class="qops" id="qops"></div>
-        <button type="button" class="qvoltar" id="qvoltar" style="visibility:hidden">Voltar</button>
+  <!-- ============ 4. O QUE EU FAÇO ============ -->
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <div class="faco-topo">
+        <div class="sec-topo">
+          <span class="rotulo rv">O que eu faço</span>
+          <h2 class="rv" style="--i:1">Seu site com um papel<br/>claro no negócio.</h2>
+        </div>
+        <p class="lead rv" style="--i:2">
+          Do primeiro clique ao contato, tudo precisa fazer sentido para o seu cliente.
+        </p>
       </div>
-      <div class="qfinal" id="qfinal">
-        <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h3 class="qpergunta" style="min-height:0">Pronto. Seu diagnóstico está montado.</h3>
-        <div class="qresumo" id="qresumo"></div>
-        <a class="btn btn-wa" id="qzap" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32" style="width:20px;height:20px;fill:#04210F"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0z"/></svg>
-          Receber no WhatsApp
+
+      <div class="servicos">
+        <article class="serv rv" style="--i:0">
+          <svg class="seta" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          <h3>Landing pages</h3>
+          <p>Uma página focada em uma oferta, campanha ou serviço específico.</p>
+        </article>
+        <article class="serv rv" style="--i:1">
+          <svg class="seta" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          <h3>Páginas de vendas</h3>
+          <p>Estrutura completa de convencimento para transformar interesse em compra.</p>
+        </article>
+        <article class="serv rv" style="--i:2">
+          <svg class="seta" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          <h3>Sites institucionais</h3>
+          <p>Uma presença completa para comunicar autoridade e confiança.</p>
+        </article>
+        <article class="serv rv" style="--i:3">
+          <svg class="seta" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          <h3>E-commerce</h3>
+          <p>Loja virtual com catálogo e checkout prontos para vender todos os dias.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. PROJETOS ============ -->
+  <section class="sec" id="projetos">
+    <div class="wrap">
+      <div class="proj-topo">
+        <div class="sec-topo">
+          <span class="rotulo rv">Projetos selecionados</span>
+          <h2 class="rv" style="--i:1">Trabalho que fala por mim.</h2>
+        </div>
+        <span class="rotulo rv" style="--i:2">2024 a 2026</span>
+      </div>
+
+      <div class="projetos">
+        <article class="proj rv" style="--i:0">
+          <div class="proj-img"><img src="assets/portfolio/card/neo-sorriso-curitiba.webp" alt="Site da Neo Sorriso, odontologia em Curitiba" loading="lazy" width="720" height="405"/></div>
+          <div class="proj-corpo">
+            <span class="rotulo">Site institucional</span>
+            <h3>Neo Sorriso</h3>
+            <p>Presença digital pensada para transmitir confiança e gerar chamadas rapidamente.</p>
+            <a class="link-seta" href="#conversar">Quero um projeto assim
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="proj rv" style="--i:1">
+          <div class="proj-img"><img src="assets/portfolio/card/fabiguinhocampinas.webp" alt="Site da Fabi Guincho, guincho 24h em Campinas" loading="lazy" width="720" height="405"/></div>
+          <div class="proj-corpo">
+            <span class="rotulo">Site para serviço</span>
+            <h3>Fabi Guincho</h3>
+            <p>Emergência 24h: estrutura direta para o cliente ligar em segundos.</p>
+            <a class="link-seta" href="#conversar">Quero um projeto assim
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+
+        <article class="proj rv" style="--i:2">
+          <div class="proj-img"><img src="assets/portfolio/card/mk-vinhos.webp" alt="Loja virtual da MK Distribuidora de Vinhos" loading="lazy" width="720" height="405"/></div>
+          <div class="proj-corpo">
+            <span class="rotulo">Loja virtual</span>
+            <h3>MK Vinhos</h3>
+            <p>Catálogo e venda online com identidade própria para uma adega de Curitiba.</p>
+            <a class="link-seta" href="#conversar">Quero um projeto assim
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. PROCESSO ============ -->
+  <section class="sec sec-alt" id="processo">
+    <div class="wrap">
+      <div class="proc-grid">
+        <div class="sec-topo">
+          <span class="rotulo rv">Como funciona</span>
+          <h2 class="rv" style="--i:1">Clareza em cada etapa.</h2>
+          <p class="lead rv" style="--i:2">
+            Você sabe o que está sendo feito, por que está sendo feito e como isso
+            ajuda o seu negócio.
+          </p>
+        </div>
+
+        <div class="passos">
+          <div class="passo rv" style="--i:0">
+            <i>01</i>
+            <h3>Diagnóstico</h3>
+            <p>Entendo seu negócio, sua oferta e a etapa do funil em que o site precisa atuar.</p>
+          </div>
+          <div class="passo rv" style="--i:1">
+            <i>02</i>
+            <h3>Estratégia</h3>
+            <p>Organizo mensagem, estrutura e caminhos para o visitante tomar uma decisão.</p>
+          </div>
+          <div class="passo rv" style="--i:2">
+            <i>03</i>
+            <h3>Design + código</h3>
+            <p>Crio uma experiência única, rápida, responsiva e sem template pronto.</p>
+          </div>
+          <div class="passo rv" style="--i:3">
+            <i>04</i>
+            <h3>Lançamento</h3>
+            <p>Publico, acompanho os dados e deixo a base preparada para evoluir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. FECHAMENTO (fundo claro) ============ -->
+  <section class="final" id="conversar">
+    <div class="wrap">
+      <span class="rotulo rv">O próximo projeto começa aqui</span>
+      <h2 class="rv" style="--i:1">Vamos criar um site à altura<br/>do que você entrega?</h2>
+
+      <div class="final-ctas rv" style="--i:2">
+        <a class="btn btn-escuro" href="https://wa.me/5541987430349?text=Ol%C3%A1%20Guilherme!%20Quero%20um%20site%20que%20venda." target="_blank" rel="noopener">
+          Falar comigo pelo WhatsApp
+          <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </a>
-        <button type="button" class="qvoltar" id="qrefazer">Refazer as respostas</button>
+        <span class="final-nota">Respondo em até 1 dia útil</span>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ DOBRA 6: FAQ ============ -->
-  <section class="faq">
-    <div class="wrap" style="text-align:center">
-      <span class="eyebrow rv">Dúvidas frequentes</span>
-      <h2 class="h2 rv">O que todo mundo pergunta<br/>antes de fechar</h2>
-    </div>
-    <div class="wrap faq-lista">
-      <details class="rv">
-        <summary>Quanto custa um site?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Depende do que o seu negócio precisa: uma landing page é um investimento, um site completo com loja é outro. Por isso o primeiro passo é o diagnóstico gratuito. Você me conta o cenário, eu te digo o que faz sentido e o valor exato, sem compromisso.</p>
-      </details>
-      <details class="rv">
-        <summary>Em quanto tempo fica pronto?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Landing page: de 7 a 14 dias. Site completo: de 2 a 4 semanas. O prazo fecha junto com a proposta e eu cumpro, porque o processo é direto comigo, sem fila de agência.</p>
-      </details>
-      <details class="rv">
-        <summary>O que está incluso no projeto?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Estratégia, texto persuasivo, design 100% personalizado, programação, SEO técnico, integração com WhatsApp e métricas, domínio e hospedagem configurados e nota 95+ de velocidade no Google. Você recebe o site no ar, pronto para receber cliente.</p>
-      </details>
-      <details class="rv">
-        <summary>Você usa template pronto?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Não. Template pronto é a parte de cima do iceberg: parece resolvido, mas ignora tudo que faz um site converter. Cada projeto aqui nasce do zero, desenhado para o seu cliente e para o seu funil.</p>
-      </details>
-      <details class="rv">
-        <summary>Preciso já ter logo e identidade visual?<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Não precisa. Se você já tem, eu aproveito e elevo o padrão. Se não tem, o essencial da identidade nasce junto com o projeto para o site não sair genérico.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- ============ CTA final ============ -->
-  <section class="final">
-    <div class="glow" style="width:520px;height:520px;background:rgba(59,108,255,.18);bottom:-220px;left:50%;transform:translateX(-50%)"></div>
-    <div class="wrap" style="position:relative;z-index:2">
-      <h2 class="h2 rv">Seu concorrente já está online.</h2>
-      <p class="rv">Cada dia sem um site que converte é cliente indo para o outro lado. O diagnóstico é gratuito e a conversa começa agora.</p>
-      <div class="rv" style="margin-top:32px">
-        <a class="btn btn-p" style="padding:18px 38px;font-size:16.5px" href="#quiz">Começar meu diagnóstico</a>
+      <!-- Quiz: 4 toques e cai no WhatsApp com as respostas prontas.
+           Fica aqui, na dobra de fechamento, porque e o momento de decisao. -->
+      <div class="quiz rv" style="--i:3">
+        <div class="qprog" id="qprog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <div id="qpasso">
+          <h3 class="qpergunta" id="qtitulo"></h3>
+          <div class="qops" id="qops"></div>
+          <button type="button" class="qvoltar" id="qvoltar" style="visibility:hidden">Voltar</button>
+        </div>
+        <div class="qfinal" id="qfinal">
+          <div class="qcheck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h3 class="qpergunta" style="min-height:0">Pronto. Seu diagnóstico está montado.</h3>
+          <div class="qresumo" id="qresumo"></div>
+          <a class="btn btn-wa" id="qzap" href="#" target="_blank" rel="noopener">Receber no WhatsApp</a>
+          <button type="button" class="qvoltar" id="qrefazer">Refazer as respostas</button>
+        </div>
       </div>
     </div>
   </section>
@@ -647,17 +674,14 @@ body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
 
 <footer class="rodape">
   <div class="wrap">
-    <a class="marca" href="https://is7mkt.com.br" target="_blank" rel="noopener" aria-label="IS7 Marketing Digital">
-      <span class="simbolo" style="width:20px;height:25px"></span>
-      <span><b style="font-size:13.5px">IS7 Marketing Digital</b></span>
-    </a>
-    <p><a href="tel:+5541987430349">(41) 98743-0349</a> · <a href="mailto:guilherme@is7mkt.com.br">guilherme@is7mkt.com.br</a></p>
-    <p>© 2026 IS7 · Curitiba, PR</p>
+    <span class="marca">Guilherme Llanos<i>.</i></span>
+    <p>Sites estratégicos para negócios que querem crescer</p>
+    <p><a href="tel:+5541987430349">(41) 98743-0349</a> · © 2026</p>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/5541987430349?text=Ol%C3%A1%20Guilherme!%20Quero%20um%20site%20que%20venda." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
-  <svg viewBox="0 0 32 32" style="width:28px;height:28px;fill:#04210F"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.1-1.932 2.014-3.168 2.282-.846.18-1.95.324-5.668-1.218-4.76-1.972-7.822-6.8-8.06-7.116-.228-.316-1.916-2.554-1.916-4.872 0-2.318 1.214-3.456 1.644-3.928.39-.428 1.022-.624 1.63-.624.196 0 .372.01.53.018.468.02.702.048 1.012.784.386.918 1.326 3.236 1.442 3.472.118.236.236.55.078.866-.148.326-.278.53-.514.808-.236.278-.458.492-.694.792-.216.26-.46.538-.196.996.264.45 1.174 1.936 2.522 3.136 1.732 1.54 3.192 2.02 3.642 2.236.35.168.766.128 1.04-.168.348-.382.78-.998 1.218-1.606.314-.434.708-.49 1.098-.332.396.148 2.508 1.182 2.938 1.398.43.216.716.324.822.504.104.18.104 1.042-.286 2.142z"/></svg>
+<a class="fab" href="https://wa.me/5541987430349?text=Ol%C3%A1%20Guilherme!%20Quero%20um%20site%20que%20venda." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" style="width:26px;height:26px;fill:#04210F"><path d="M16.004 0h-.008C7.174 0 .002 7.174.002 16c0 3.5 1.128 6.744 3.046 9.378L1.058 31.116l5.944-1.91A15.91 15.91 0 0 0 16.004 32C24.826 32 32 24.826 32 16S24.826 0 16.004 0zm9.314 22.594c-.39 1.1-1.932 2.014-3.168 2.282-.846.18-1.95.324-5.668-1.218-4.76-1.972-7.822-6.8-8.06-7.116-.228-.316-1.916-2.554-1.916-4.872 0-2.318 1.214-3.456 1.644-3.928.39-.428 1.022-.624 1.63-.624.196 0 .372.01.53.018.468.02.702.048 1.012.784.386.918 1.326 3.236 1.442 3.472.118.236.236.55.078.866-.148.326-.278.53-.514.808-.236.278-.458.492-.694.792-.216.26-.46.538-.196.996.264.45 1.174 1.936 2.522 3.136 1.732 1.54 3.192 2.02 3.642 2.236.35.168.766.128 1.04-.168.348-.382.78-.998 1.218-1.606.314-.434.708-.49 1.098-.332.396.148 2.508 1.182 2.938 1.398.43.216.716.324.822.504.104.18.104 1.042-.286 2.142z"/></svg>
 </a>
 
 <script src="site_v2/consent.js"></script>
@@ -667,10 +691,12 @@ body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
   document.documentElement.classList.add("js");
   document.body.classList.add("js");
 
-  /* foto do Guilherme: enquanto o arquivo nao existir, mostra o slot.
-     O onerror inline nao serve aqui: com loading=lazy o erro so acontece
-     quando a imagem entra na tela, entao o listener cobre o erro tardio e o
-     caso de a pagina abrir ja com a imagem quebrada em cache. */
+  var semMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- foto do Guilherme ----------
+     Enquanto assets/guilherme/perfil.webp nao existir, mostra o slot.
+     O onerror inline nao serve: com a imagem ja em cache quebrada o evento
+     nao dispara de novo, entao o listener cobre os dois casos. */
   var fimg = document.getElementById("foto-guilherme");
   if (fimg) {
     var mostraSlot = function(){
@@ -682,84 +708,173 @@ body .is7-cookie-txt{font-size:12.5px;line-height:1.5;margin-bottom:11px}
     if (fimg.complete && fimg.naturalWidth === 0) mostraSlot();
   }
 
-  /* parallax do iceberg: sobe devagar enquanto a pagina rola, como no codigo
-     original (fator menor: -0.3 descolava a linha d'agua da foto da linha
-     luminosa da pagina rapido demais) */
-  var semMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var icePar = document.getElementById("ice-parallax");
-  if (icePar && !semMov) {
-    var parTick = false;
-    window.addEventListener("scroll", function(){
-      if (parTick) return;
-      parTick = true;
-      requestAnimationFrame(function(){
-        icePar.style.transform = "translateY(" + (window.scrollY * -0.06) + "px)";
-        parTick = false;
+  /* ---------- header ao rolar ---------- */
+  var hdr = document.getElementById("hdr");
+  var aoRolar = function(){ hdr.classList.toggle("rolou", window.scrollY > 20); };
+  aoRolar();
+  window.addEventListener("scroll", aoRolar, { passive:true });
+
+  /* header inverte quando a dobra clara passa por baixo dele */
+  var claro = document.getElementById("conversar");
+  if (claro && "IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        /* a secao "toca" o header quando seu topo cruza os 76px da barra */
+        var r = e.boundingClientRect;
+        hdr.classList.toggle("claro", r.top <= 76 && r.bottom > 76);
       });
+    }, { rootMargin: "-76px 0px 0px 0px", threshold: [0,.01,.5,1] }).observe(claro);
+    /* o observer so dispara ao cruzar limiar; o scroll cobre o resto */
+    window.addEventListener("scroll", function(){
+      var r = claro.getBoundingClientRect();
+      hdr.classList.toggle("claro", r.top <= 76 && r.bottom > 76);
     }, { passive:true });
   }
 
-  /* luz que acompanha o mouse sobre a parte submersa (mantida da versao
-     anterior a pedido do Guilherme) */
-  var luzSec = document.querySelector(".submerso"), luz = document.getElementById("ice-luz");
-  if (luzSec && luz && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    luzSec.addEventListener("mousemove", function(ev){
-      var r = luzSec.getBoundingClientRect();
-      luz.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100) + "%");
-      luz.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100) + "%");
+  /* ---------- revelacao ao rolar ----------
+     Mesma receita das cinco referencias: IntersectionObserver + transition,
+     sem biblioteca nenhuma. O stagger sai do --i inline de cada elemento. */
+  var alvos = document.querySelectorAll(".rv, .linha-mask");
+  if ("IntersectionObserver" in window && !semMov) {
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+    alvos.forEach(function(el){ io.observe(el); });
+  } else {
+    alvos.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* O hero inteiro entra no load, sem esperar scroll: o rootMargin do
+     observer corta os ultimos 10% da tela, e a dica de rolagem cai
+     justamente ali: ficaria invisivel pra sempre, porque ninguem rola de
+     volta pro topo pra ve-la. */
+  requestAnimationFrame(function(){
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    hero.querySelectorAll(".rv, .linha-mask").forEach(function(el){ el.classList.add("in"); });
+  });
+
+  var mouseFino = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- cursor customizado ----------
+     Ponto instantaneo + anel com inercia (lerp no rAF). O anel cresce sobre
+     links e botoes, e os dois invertem de cor na dobra clara. */
+  if (mouseFino && !semMov) {
+    document.documentElement.classList.add("tem-cursor");
+    var ponto = document.createElement("div"); ponto.className = "cur-ponto";
+    var anel = document.createElement("div"); anel.className = "cur-anel";
+    document.body.appendChild(anel); document.body.appendChild(ponto);
+    var mx = -100, my = -100, ax = -100, ay = -100;
+    document.addEventListener("mousemove", function(ev){
+      mx = ev.clientX; my = ev.clientY;
+      ponto.style.transform = "translate(" + (mx - 3) + "px," + (my - 3) + "px)";
+      var alvo = ev.target.closest("a,button,.qop");
+      anel.classList.toggle("ativo", !!alvo);
+      var sobreClaro = !!ev.target.closest(".final");
+      ponto.classList.toggle("escuro", sobreClaro);
+      anel.classList.toggle("escuro", sobreClaro);
+    }, { passive:true });
+    (function segue(){
+      ax += (mx - ax) * 0.16; ay += (my - ay) * 0.16;
+      anel.style.transform = "translate(" + (ax - anel.offsetWidth/2) + "px," + (ay - anel.offsetHeight/2) + "px)";
+      requestAnimationFrame(segue);
+    })();
+  }
+
+  /* ---------- contadores animados (+100, 5 anos) ---------- */
+  var contadores = document.querySelectorAll("[data-conta]");
+  if (contadores.length && "IntersectionObserver" in window && !semMov) {
+    var ioC = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        ioC.unobserve(e.target);
+        var el = e.target, alvo = +el.dataset.conta;
+        var pre = el.dataset.prefixo || "", suf = el.dataset.sufixo || "";
+        /* o HTML ja traz o valor final ("+100"): congela essa largura antes
+           de contar do zero, senao o span encolhe e empurra o vizinho (CLS) */
+        el.style.display = "inline-block";
+        el.style.minWidth = el.offsetWidth + "px";
+        var ini = performance.now(), dur = 1400;
+        (function passo(t){
+          var p = Math.min(1, (t - ini) / dur);
+          /* easeOutCubic: acelera no comeco, assenta no fim */
+          var v = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+          el.textContent = pre + v + suf;
+          if (p < 1) requestAnimationFrame(passo);
+        })(ini);
+      });
+    }, { threshold: .6 });
+    contadores.forEach(function(el){ ioC.observe(el); });
+  }
+
+  /* ---------- efeito de decodificacao nos rotulos mono ----------
+     Quando um rotulo revela, as letras embaralham e resolvem da esquerda
+     pra direita. Uma vez so, rapido, sem atrapalhar a leitura. */
+  var GLIFOS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  function decodifica(el){
+    var original = el.textContent;
+    var ini = performance.now(), dur = Math.min(900, 40 * original.length + 300);
+    (function passo(t){
+      var p = Math.min(1, (t - ini) / dur);
+      var fixas = Math.floor(original.length * p);
+      var saida = original.slice(0, fixas);
+      for (var i = fixas; i < original.length; i++) {
+        var c = original[i];
+        saida += (c === " " || c === ".") ? c : GLIFOS[(Math.random() * GLIFOS.length) | 0];
+      }
+      el.textContent = saida;
+      if (p < 1) requestAnimationFrame(passo);
+      else el.textContent = original;
+    })(ini);
+  }
+  if ("IntersectionObserver" in window && !semMov) {
+    var ioD = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        ioD.unobserve(e.target);
+        decodifica(e.target);
+      });
+    }, { threshold: .8 });
+    document.querySelectorAll(".sec-topo .rotulo, .dica .rotulo").forEach(function(el){ ioD.observe(el); });
+  }
+
+  /* ---------- tilt 3D nos cards de projeto ---------- */
+  if (mouseFino && !semMov) {
+    document.querySelectorAll(".proj").forEach(function(card){
+      card.addEventListener("mousemove", function(ev){
+        var r = card.getBoundingClientRect();
+        var rx = ((ev.clientY - r.top) / r.height - .5) * -5;
+        var ry = ((ev.clientX - r.left) / r.width - .5) * 5;
+        card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-5px)";
+      });
+      card.addEventListener("mouseleave", function(){ card.style.transform = ""; });
     });
   }
 
-  /* header ganha fundo ao rolar */
-  var hdr = document.getElementById("hdr");
-  var aoRolar = function(){ hdr.classList.toggle("scrolled", window.scrollY > 14); };
-  aoRolar(); window.addEventListener("scroll", aoRolar, { passive:true });
-
-  /* reveal */
-  var rvs = document.querySelectorAll(".rv");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin:"0px 0px -8% 0px" });
-    rvs.forEach(function(el,i){ el.style.transitionDelay = (i%4)*60+"ms"; io.observe(el); });
-  } else { rvs.forEach(function(el){ el.classList.add("in"); }); }
-
-  /* pilha do portfolio: cada card encolhe levemente conforme o proximo cobre.
-     E o efeito "vai passando enquanto rola" da referencia, feito com sticky
-     + um scale por scroll. So transform: nada de layout, nada de jank. */
-  var cards = [].slice.call(document.querySelectorAll(".pcard"));
-  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (cards.length && !semMovimento) {
-    var atualiza = function(){
-      cards.forEach(function(c,i){
-        if (i === cards.length-1) return;
-        var r = c.getBoundingClientRect();
-        // quanto o card ja "parou" no topo (sticky) enquanto o resto rola
-        var preso = Math.min(Math.max((110 - r.top) / 320, 0), 1);
-        c.style.transform = "scale(" + (1 - preso*.05) + ") translateY(" + (preso*-8) + "px)";
-        c.style.filter = "brightness(" + (1 - preso*.25) + ")";
-      });
-      ticking = false;
-    };
-    var ticking = false;
-    window.addEventListener("scroll", function(){
-      if (!ticking) { ticking = true; requestAnimationFrame(atualiza); }
+  /* ---------- parallax do brilho do hero ---------- */
+  var brilho = document.querySelector(".hero-brilho");
+  if (brilho && mouseFino && !semMov) {
+    document.querySelector(".hero").addEventListener("mousemove", function(ev){
+      var dx = (ev.clientX / window.innerWidth - .5) * 36;
+      var dy = (ev.clientY / window.innerHeight - .5) * 26;
+      brilho.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
     }, { passive:true });
   }
 
-  /* tilt 3D nos cards do portfolio (so desktop com mouse) */
-  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !semMovimento) {
-    cards.forEach(function(c){
-      c.addEventListener("mousemove", function(ev){
-        var r = c.getBoundingClientRect();
-        var x = (ev.clientX - r.left)/r.width - .5, y = (ev.clientY - r.top)/r.height - .5;
-        c.style.transition = "transform .1s";
-        c.style.transform = "perspective(900px) rotateY(" + (x*4) + "deg) rotateX(" + (-y*3) + "deg)";
+  /* ---------- botao magnetico ----------
+     Detalhe das referencias premium (revvistudios, krios): o botao principal
+     "puxa" levemente na direcao do cursor. So no desktop com mouse de verdade. */
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches && !semMov) {
+    document.querySelectorAll(".btn-claro, .btn-escuro").forEach(function(b){
+      b.addEventListener("mousemove", function(ev){
+        var r = b.getBoundingClientRect();
+        var x = (ev.clientX - r.left - r.width/2) * 0.18;
+        var y = (ev.clientY - r.top - r.height/2) * 0.28;
+        b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
       });
-      c.addEventListener("mouseleave", function(){
-        c.style.transition = "transform .4s";
-        c.style.transform = "";
-      });
+      b.addEventListener("mouseleave", function(){ b.style.transform = ""; });
     });
   }
 

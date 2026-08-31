@@ -17,6 +17,13 @@ prova-social.zip
 prova-social-kaue.jpg
 WhatsApp Audio*
 WhatsApp Image*
+# prints brutos que ficaram soltos na raiz (mesma regra: mostram telefone
+# do cliente). O site usa so os recortes tratados de assets/prova-social/.
+/prova-social/
+prova-social-*.jpeg
+provasocial-*.jpeg
+feedback-*.jpeg
+prova-social-*.PNG
 
 # Node
 node_modules/
